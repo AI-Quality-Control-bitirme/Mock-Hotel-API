@@ -54,7 +54,7 @@ The contract is committed in [`openapi/v1.json`](openapi/v1.json). There are onl
 | `get_availability` | `GET /v1/products/{product_id}/availability?arrival_date=YYYY-MM-DD&departure_date=YYYY-MM-DD` | One entry per night from arrival (inclusive) to departure (exclusive): weekday, weekend flag, price, availability; plus the total for one room. Friday and Saturday nights use the weekend price; sold-out nights have `available: false`. |
 | `get_procedure` | `GET /v1/procedures/{call_type}` | Mandatory steps for `enquiry`, `booking`, `date_change`, `cancellation` or `complaint`. |
 
-`get_product`, `get_availability` and `get_procedure` are the three SoW operations. `list_products` is the list endpoint the precheck needs (SCRUM-77 open question #2). The response fields are the same as `FixtureHotelData` in `app/tools/hotel_data.py` (SCRUM-76) plus `data_version`, so the precheck's fixture can be replaced by an HTTP client without changing its callers; see [`docs/mock-hotel-api-for-precheck.md`](../docs/mock-hotel-api-for-precheck.md).
+`get_product`, `get_availability` and `get_procedure` are the three SoW operations. `list_products` is the list endpoint the precheck needs (SCRUM-77 open question #2). The response fields are the same as `FixtureHotelData` in AIP-Service's `app/tools/hotel_data.py` (SCRUM-76) plus `data_version`, so the precheck's fixture can be replaced by an HTTP client without changing its callers; see [`docs/mock-hotel-api-for-precheck.md`](docs/mock-hotel-api-for-precheck.md).
 
 **Data version.** Every response, including errors and `/health`, contains `data_version` (now `v1`), so an evaluation can be traced to the data it was checked against.
 
