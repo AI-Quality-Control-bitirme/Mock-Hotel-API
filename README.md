@@ -2,7 +2,7 @@
 
 A read-only REST API with the data of a fictional hotel company, "Ege Mavi Otel" (SoW §6.2 E4, UC06, UC07). The AI Evaluation Service checks what the representative said against it. It is not connected to a real hotel and never creates or changes bookings (SoW §6.3).
 
-It lives in the AIP-Service repository but is a separate application: its own dependencies, tests, container and `/health`. It shares no code with `app/`, so the folder can move to its own repository unchanged (AC12).
+It is a separate service (SoW E4) with its own dependencies, tests, container and `/health`, so it can be redeployed without the other services (AC12). The code was first reviewed as [AIP-Service PR #7](https://github.com/AI-Quality-Control-bitirme/AIP-Service/pull/7) and moved to this repository unchanged.
 
 ## Requirements
 
@@ -11,7 +11,7 @@ It lives in the AIP-Service repository but is a separate application: its own de
 
 ## Setup and run
 
-Run all commands from this folder (`mock_hotel_api/`).
+Run all commands from the repository root.
 
 Windows (PowerShell):
 
@@ -37,7 +37,7 @@ python -m hotel_api
 ## Container
 
 ```bash
-docker build -t mock-hotel-api mock_hotel_api      # from the repository root
+docker build -t mock-hotel-api .
 docker run --rm -p 8003:8003 mock-hotel-api
 ```
 
@@ -91,7 +91,7 @@ The tests cover every endpoint and its errors, the data version in every respons
 python -m hotel_api.export_openapi
 ```
 
-CI (`.github/workflows/mock-hotel-api.yml`) runs the tests, builds the image and checks `/health` in the running container.
+CI (`.github/workflows/ci.yml`) runs the tests, builds the image and checks `/health` in the running container.
 
 ## Project layout
 

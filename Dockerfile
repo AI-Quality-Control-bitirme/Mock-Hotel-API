@@ -1,4 +1,4 @@
-# Build from this folder: docker build -t mock-hotel-api mock_hotel_api
+# Build from the repository root: docker build -t mock-hotel-api .
 FROM python:3.12-slim
 
 WORKDIR /app

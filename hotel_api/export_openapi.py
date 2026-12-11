@@ -1,4 +1,4 @@
-"""Write the committed contract: `python -m hotel_api.export_openapi` (run from mock_hotel_api/)."""
+"""Write the committed contract: `python -m hotel_api.export_openapi` (run from the repository root)."""
 
 import json
 from pathlib import Path

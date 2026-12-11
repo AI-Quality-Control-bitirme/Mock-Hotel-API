@@ -1,6 +1,6 @@
 """The seeded hotel catalog and the read-only lookups served by the API.
 
-The response shapes match `FixtureHotelData` in `app/tools/hotel_data.py` (SCRUM-76),
+The response shapes match `FixtureHotelData` in AIP-Service's `app/tools/hotel_data.py` (SCRUM-76),
 so an HTTP adapter for the precheck only has to add the request and drop `data_version`.
 """
 
