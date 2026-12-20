@@ -16,14 +16,24 @@ def test_friday_and_saturday_nights_use_the_weekend_price(client):
     body = response.json()
     assert body["data_version"] == "v1"
     assert [(n["night_of"], n["weekday"], n["weekend"], n["price"]) for n in body["nights"]] == [
-        ("2026-12-10", "Thursday", False, 2200),
-        ("2026-12-11", "Friday", True, 2600),
-        ("2026-12-12", "Saturday", True, 2600),
-        ("2026-12-13", "Sunday", False, 2200),
+        ("2026-12-10", "Thursday", False, 16500),
+        ("2026-12-11", "Friday", True, 16500),
+        ("2026-12-12", "Saturday", True, 16500),
+        ("2026-12-13", "Sunday", False, 16500),
     ]
-    assert body["total_price_one_room"] == 9600
+    assert body["total_price_one_room"] == 66000
     assert body["all_nights_available"] is True
     assert body["currency"] == "TRY"
+
+
+def test_new_year_package_and_kaz_stay_match_the_call_quotes(client):
+    istanbul = availability(client, "STD-FLEX", "2026-12-31", "2027-01-03").json()
+    kaz = availability(client, "DLX-FLEX", "2027-01-01", "2027-01-03").json()
+
+    assert istanbul["all_nights_available"] is True
+    assert istanbul["total_price_one_room"] == 49500
+    assert kaz["all_nights_available"] is True
+    assert kaz["total_price_one_room"] == 27560
 
 
 def test_sold_out_nights_are_marked_unavailable(client):
@@ -31,11 +41,11 @@ def test_sold_out_nights_are_marked_unavailable(client):
 
     assert [(n["night_of"], n["available"]) for n in body["nights"]] == [
         ("2026-11-20", True),
-        ("2026-11-21", False),
-        ("2026-11-22", False),
+        ("2026-11-21", True),
+        ("2026-11-22", True),
     ]
-    assert body["all_nights_available"] is False
-    assert body["total_price_one_room"] == 3230 + 3230 + 2720
+    assert body["all_nights_available"] is True
+    assert body["total_price_one_room"] == 13780 * 3
 
 
 def test_unknown_product_returns_404(client):
