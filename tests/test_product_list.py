@@ -31,11 +31,11 @@ def test_each_item_has_the_fields_precheck_maps_with(client):
 
     assert products[3] == {
         "product_id": "DLX-NRF",
-        "name": "Deluxe Deniz Manzaralı Oda - İadesiz Fiyat",
+        "name": "Kaz Dağları Superior Oda - Yarım Pansiyon Taksit",
         "room_type": "DLX",
-        "room_name": "Deluxe Deniz Manzaralı Oda",
+        "room_name": "Kaz Dağları Superior Oda",
         "rate_plan": "NRF",
-        "rate_plan_name": "İadesiz Fiyat",
+        "rate_plan_name": "Yarım Pansiyon Taksit",
     }
 
 

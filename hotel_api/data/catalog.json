@@ -1,9 +1,9 @@
 {
   "data_version": "v1",
   "company": {
-    "name": "Ege Mavi Otel",
+    "name": "Adempira İstanbul / Kaz Dağları",
     "currency": "TRY",
-    "note": "Mock hotel for SCRUM-28 architecture validation test. Fictional data."
+    "note": "Çağrı kayıtlarına göre mock. İstanbul yılbaşı: 31 Aralık 2026 giriş, 3 gece, 2 yetişkin 1 çocuk, yarım pansiyon, taksit 55000 TL, havale 49500 TL, 30 Aralık'a kadar ücretsiz iptal, son 5 oda. Kaz Dağları Superior: 1-3 Ocak 2027, 2 gece, 2 yetişkin 1 çocuk, yarım pansiyon, yüzde 10 indirimli kart 30620 TL, havale 27560 TL, son 3 oda."
   },
   "pricing_rules": {
     "weekend_nights": [
@@ -11,53 +11,48 @@
       "Saturday"
     ],
     "price_is_per_room_per_night": true,
-    "breakfast_addon_per_person_per_night": 350
+    "breakfast_addon_per_person_per_night": 0
   },
   "room_types": {
     "STD": {
-      "name": "Standart Oda",
-      "view": "şehir manzarası",
-      "max_guests": 2,
-      "weekday_price": 2200,
-      "weekend_price": 2600,
-      "sold_out_nights": [
-        "2026-11-21"
-      ]
+      "name": "İstanbul Yılbaşı Paketi",
+      "view": "termal tesis",
+      "max_guests": 3,
+      "weekday_price": 16500,
+      "weekend_price": 16500,
+      "sold_out_nights": []
     },
     "DLX": {
-      "name": "Deluxe Deniz Manzaralı Oda",
-      "view": "deniz manzarası",
-      "max_guests": 2,
-      "weekday_price": 3200,
-      "weekend_price": 3800,
-      "sold_out_nights": [
-        "2026-11-21",
-        "2026-11-22"
-      ]
+      "name": "Kaz Dağları Superior Oda",
+      "view": "Kaz Dağları",
+      "max_guests": 3,
+      "weekday_price": 13780,
+      "weekend_price": 13780,
+      "sold_out_nights": []
     },
     "FAM": {
       "name": "Aile Suiti",
-      "view": "bahçe manzarası",
+      "view": "termal tesis",
       "max_guests": 4,
-      "weekday_price": 4500,
-      "weekend_price": 5200,
+      "weekday_price": 16500,
+      "weekend_price": 16500,
       "sold_out_nights": []
     }
   },
   "rate_plans": {
     "FLEX": {
-      "name": "Esnek Fiyat",
+      "name": "Yarım Pansiyon Havale",
       "discount_percent": 0,
-      "breakfast_included": false,
-      "cancellation": "Girişe 3 gün veya daha fazla varken ücretsiz iptal. Son 3 gün içinde iptalde ilk gece ücreti alınır.",
-      "modification": "Girişe 3 gün veya daha fazla varken ücretsiz tarih değişikliği (fiyat farkı uygulanır)."
+      "breakfast_included": true,
+      "cancellation": "30 Aralık'a kadar ücretsiz iptal. İptalde ödenen tutar iade edilir.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
     },
     "NRF": {
-      "name": "İadesiz Fiyat",
-      "discount_percent": 15,
-      "breakfast_included": false,
-      "cancellation": "Ücretsiz iptal yoktur. İptal edilirse ücret iadesi yapılmaz, ödenen tutarın tamamı kesilir.",
-      "modification": "Tarih değişikliği yapılamaz."
+      "name": "Yarım Pansiyon Taksit",
+      "discount_percent": 0,
+      "breakfast_included": true,
+      "cancellation": "Taksitli ödemede iptal koşulları rezervasyon sırasında bildirilir.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır."
     }
   },
   "products": [
@@ -94,8 +89,16 @@
         "description": "Otel adını ve kendi adını söyleyerek karşılamak."
       },
       {
+        "step_id": "collect_guest_name",
+        "description": "Hitap için misafirin adını sormak."
+      },
+      {
+        "step_id": "collect_stay_and_occupancy",
+        "description": "Giriş-çıkış tarihi, gece sayısı, yetişkin ve çocuk bilgisini almak; çocuk varsa doğum tarihini sormak."
+      },
+      {
         "step_id": "give_price_and_availability",
-        "description": "Sorulan tarihler için müsaitlik ve fiyat bilgisini vermek."
+        "description": "Sorulan tarihler için müsaitlik, pansiyon tipi, toplam fiyat, taksit ve havale seçeneklerini vermek."
       }
     ],
     "booking": [
@@ -109,11 +112,11 @@
       },
       {
         "step_id": "state_cancellation_policy",
-        "description": "Rezervasyonu onaylamadan önce seçilen fiyat planının iptal ve değişiklik koşullarını müşteriye açıkça söylemek."
+        "description": "Rezervasyonu onaylamadan önce iptal koşulunu müşteriye açıkça söylemek."
       },
       {
         "step_id": "read_back_summary_and_reference",
-        "description": "Tarih, oda, fiyat planı ve kişi sayısını özetlemek ve rezervasyon numarası vermek."
+        "description": "Tarih, oda, pansiyon, kişi sayısı ve toplam fiyatı özetlemek."
       }
     ],
     "date_change": [
