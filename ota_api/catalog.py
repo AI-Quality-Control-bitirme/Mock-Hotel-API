@@ -43,6 +43,9 @@ class Catalog:
             facilities = hotel.get("facilities")
             if not isinstance(facilities, list) or not all(isinstance(item, str) for item in facilities):
                 raise CatalogError(f"{hotel_id}: facilities must be a list of texts")
+            policies = hotel.get("policies", [])
+            if not isinstance(policies, list) or not all(isinstance(item, str) for item in policies):
+                raise CatalogError(f"{hotel_id}: policies must be a list of texts")
         for room_type, room in data["room_types"].items():
             if room.get("hotel_id") not in data["hotels"]:
                 raise CatalogError(f"{room_type}: unknown hotel_id {room.get('hotel_id')}")
@@ -69,6 +72,12 @@ class Catalog:
         plan = self._data["rate_plans"][product["rate_plan"]]
         hotel = self._data["hotels"][room["hotel_id"]]
         return product, hotel, room, plan
+
+    def _stay_quote(self, product: dict, arrival: date, departure: date) -> dict[str, Any] | None:
+        for quote in product.get("stay_quotes") or []:
+            if quote.get("arrival_date") == arrival.isoformat() and quote.get("departure_date") == departure.isoformat():
+                return quote
+        return None
 
     def list_products(self) -> list[dict[str, Any]]:
         summaries = []
@@ -111,11 +120,18 @@ class Catalog:
             "breakfast_addon_per_person_per_night": rules["breakfast_addon_per_person_per_night"],
             "cancellation": plan["cancellation"],
             "modification": plan["modification"],
+            "board": product.get("board") or plan["name"],
+            "quoted_occupancy": product.get("quoted_occupancy"),
+            "payment": product.get("payment"),
+            "program": list(product.get("program") or []),
+            "stay_quotes": copy.deepcopy(product.get("stay_quotes") or []),
+            "facilities": list(hotel["facilities"]),
+            "policies": list(hotel.get("policies") or []),
         }
 
     def get_availability(self, product_id: str, arrival: date, departure: date) -> dict[str, Any]:
         # Date order and the night limit are checked by the route.
-        _, _, room, plan = self._lookup(product_id)
+        product, _, room, plan = self._lookup(product_id)
         factor = 1 - plan["discount_percent"] / 100
         weekend_days = {_WEEKDAYS[name] for name in self._data["pricing_rules"]["weekend_nights"]}
         nights = []
@@ -134,6 +150,9 @@ class Catalog:
                 }
             )
             total += price
+        quote = self._stay_quote(product, arrival, departure)
+        if quote is not None:
+            total = int(quote["wire_total"])
         return {
             "product_id": product_id,
             "arrival_date": arrival.isoformat(),
@@ -142,6 +161,15 @@ class Catalog:
             "all_nights_available": all(n["available"] for n in nights),
             "total_price_one_room": total,
             "currency": self._data["agency"]["currency"],
+            "board": (quote or {}).get("board") or product.get("board") or plan["name"],
+            "card_total": None if quote is None else quote["card_total"],
+            "wire_total": None if quote is None else quote["wire_total"],
+            "remaining_rooms": None if quote is None else quote["remaining_rooms"],
+            "quoted_occupancy": None if quote is None else {
+                "adults": quote["adults"],
+                "children": quote["children"],
+            },
+            "payment": product.get("payment"),
         }
 
     def get_hotel(self, hotel_id: str) -> dict[str, Any]:
@@ -153,6 +181,7 @@ class Catalog:
             "hotel_name": hotel["name"],
             "region": hotel["region"],
             "facilities": list(hotel["facilities"]),
+            "policies": list(hotel.get("policies") or []),
         }
 
     def get_procedure(self, call_type: str) -> dict[str, Any]:

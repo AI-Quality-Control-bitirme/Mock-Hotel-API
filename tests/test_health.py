@@ -9,5 +9,5 @@ def test_health_returns_200_with_service_info(client):
         "status": "ok",
         "service": "mock-ota-api",
         "version": __version__,
-        "data_version": "v2",
+        "data_version": "v3",
     }
