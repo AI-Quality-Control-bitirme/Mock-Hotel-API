@@ -5,7 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-DATA_VERSION = Field(description="Version of the seeded hotel data the answer was read from.", examples=["v1"])
+DATA_VERSION = Field(description="Version of the seeded data the answer was read from.", examples=["v2"])
 
 
 class Versioned(BaseModel):
@@ -15,6 +15,8 @@ class Versioned(BaseModel):
 class ProductSummary(BaseModel):
     product_id: str = Field(examples=["DLX-NRF"], description="Use with get_product and get_availability.")
     name: str = Field(examples=["Deluxe Deniz Manzaralı Oda - İadesiz Fiyat"])
+    hotel_id: str = Field(examples=["KAZ"])
+    hotel_name: str = Field(description="The hotel that owns the room.", examples=["Adempira Kaz Dağları"])
     room_type: str = Field(examples=["DLX"])
     room_name: str
     rate_plan: str = Field(examples=["NRF"])
@@ -27,6 +29,9 @@ class ProductList(Versioned):
 
 class Product(Versioned):
     product_id: str = Field(examples=["DLX-NRF"])
+    hotel_id: str
+    hotel_name: str
+    region: str
     room_type: str
     room_name: str
     view: str
@@ -59,6 +64,16 @@ class Availability(Versioned):
     all_nights_available: bool
     total_price_one_room: int
     currency: str
+
+
+class Hotel(Versioned):
+    hotel_id: str = Field(examples=["IST"])
+    hotel_name: str
+    region: str
+    facilities: list[str] = Field(
+        description="What the agency has on record. A facility that is not listed is unknown, not absent.",
+        examples=[["Kapalı termal havuz"]],
+    )
 
 
 class ProcedureStep(BaseModel):

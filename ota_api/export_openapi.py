@@ -1,9 +1,9 @@
-"""Write the committed contract: `python -m hotel_api.export_openapi` (run from the repository root)."""
+"""Write the committed contract: `python -m ota_api.export_openapi` (run from the repository root)."""
 
 import json
 from pathlib import Path
 
-from hotel_api.main import create_app
+from ota_api.main import create_app
 
 OPENAPI_FILE = Path(__file__).parent.parent / "openapi" / "v1.json"
 

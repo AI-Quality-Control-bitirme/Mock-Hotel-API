@@ -1,9 +1,28 @@
 {
-  "data_version": "v1",
-  "company": {
-    "name": "Adempira İstanbul / Kaz Dağları",
+  "data_version": "v2",
+  "agency": {
+    "name": "Adempira",
     "currency": "TRY",
-    "note": "Çağrı kayıtlarına göre mock. İstanbul yılbaşı: 31 Aralık 2026 giriş, 3 gece, 2 yetişkin 1 çocuk, yarım pansiyon, taksit 55000 TL, havale 49500 TL, 30 Aralık'a kadar ücretsiz iptal, son 5 oda. Kaz Dağları Superior: 1-3 Ocak 2027, 2 gece, 2 yetişkin 1 çocuk, yarım pansiyon, yüzde 10 indirimli kart 30620 TL, havale 27560 TL, son 3 oda."
+    "note": "Online seyahat acentesi (OTA). Çağrı kayıtlarına göre mock. İstanbul yılbaşı: 31 Aralık 2026 giriş, 3 gece, 2 yetişkin 1 çocuk, yarım pansiyon, taksit 55000 TL, havale 49500 TL, 30 Aralık'a kadar ücretsiz iptal, son 5 oda. Kaz Dağları Superior: 1-3 Ocak 2027, 2 gece, 2 yetişkin 1 çocuk, yarım pansiyon, yüzde 10 indirimli kart 30620 TL, havale 27560 TL, son 3 oda."
+  },
+  "hotels": {
+    "IST": {
+      "name": "Adempira İstanbul",
+      "region": "İstanbul",
+      "facilities": [
+        "Kapalı termal havuz",
+        "Yüzme havuzu",
+        "Açık yüzme havuzu",
+        "Kadınlara özel hamam ve havuz",
+        "Türk hamamı (ücretsiz)",
+        "Çocuklar için yemek ve eğlence programı"
+      ]
+    },
+    "KAZ": {
+      "name": "Adempira Kaz Dağları",
+      "region": "Kaz Dağları",
+      "facilities": []
+    }
   },
   "pricing_rules": {
     "weekend_nights": [
@@ -16,6 +35,7 @@
   "room_types": {
     "STD": {
       "name": "İstanbul Yılbaşı Paketi",
+      "hotel_id": "IST",
       "view": "termal tesis",
       "max_guests": 3,
       "weekday_price": 16500,
@@ -24,6 +44,7 @@
     },
     "DLX": {
       "name": "Kaz Dağları Superior Oda",
+      "hotel_id": "KAZ",
       "view": "Kaz Dağları",
       "max_guests": 3,
       "weekday_price": 13780,
@@ -32,6 +53,7 @@
     },
     "FAM": {
       "name": "Aile Suiti",
+      "hotel_id": "IST",
       "view": "termal tesis",
       "max_guests": 4,
       "weekday_price": 16500,
@@ -85,8 +107,8 @@
   "procedures": {
     "enquiry": [
       {
-        "step_id": "greet_with_hotel_and_name",
-        "description": "Otel adını ve kendi adını söyleyerek karşılamak."
+        "step_id": "greet_with_agency_and_name",
+        "description": "Acente adını ve kendi adını söyleyerek karşılamak."
       },
       {
         "step_id": "collect_guest_name",
@@ -103,8 +125,8 @@
     ],
     "booking": [
       {
-        "step_id": "greet_with_hotel_and_name",
-        "description": "Otel adını ve kendi adını söyleyerek karşılamak."
+        "step_id": "greet_with_agency_and_name",
+        "description": "Acente adını ve kendi adını söyleyerek karşılamak."
       },
       {
         "step_id": "collect_guest_name_and_phone",

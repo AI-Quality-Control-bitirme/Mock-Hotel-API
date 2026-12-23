@@ -1,4 +1,4 @@
-name: Mock Hotel API
+name: Mock OTA API
 
 on:
   push:
@@ -20,13 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t mock-hotel-api .
-      - run: docker run -d --name mock-hotel-api -p 8003:8003 mock-hotel-api
+      - run: docker build -t mock-ota-api .
+      - run: docker run -d --name mock-ota-api -p 8003:8003 mock-ota-api
       - name: /health returns ok
         run: |
           for _ in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:8003/health; then exit 0; fi
             sleep 1
           done
-          docker logs mock-hotel-api
+          docker logs mock-ota-api
           exit 1

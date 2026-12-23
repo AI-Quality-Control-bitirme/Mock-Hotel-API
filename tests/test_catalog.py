@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from hotel_api.catalog import CATALOG_FILE, Catalog, CatalogError, load_catalog
+from ota_api.catalog import CATALOG_FILE, Catalog, CatalogError, load_catalog
 
 
 def seed() -> dict:
@@ -44,3 +44,11 @@ def test_procedure_result_is_a_copy():
     catalog.get_procedure("booking")["required_steps"].clear()
 
     assert catalog.get_procedure("booking")["required_steps"]
+
+
+def test_room_type_of_an_unknown_hotel_is_rejected():
+    data = seed()
+    data["room_types"]["STD"]["hotel_id"] = "XXX"
+
+    with pytest.raises(CatalogError, match="STD: unknown hotel_id XXX"):
+        Catalog(data)

@@ -3,7 +3,7 @@ def test_get_product_returns_seeded_flexible_rate(client):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data_version"] == "v1"
+    assert body["data_version"] == "v2"
     assert body["product_id"] == "STD-FLEX"
     assert body["room_name"] == "İstanbul Yılbaşı Paketi"
     assert body["rate_plan_name"] == "Yarım Pansiyon Havale"
@@ -28,4 +28,12 @@ def test_unknown_product_returns_404_with_message(client):
     response = client.get("/v1/products/FAM-NRF")
 
     assert response.status_code == 404
-    assert response.json() == {"detail": "Unknown product_id: FAM-NRF", "data_version": "v1"}
+    assert response.json() == {"detail": "Unknown product_id: FAM-NRF", "data_version": "v2"}
+
+
+def test_product_tells_which_hotel_the_agency_sells(client):
+    istanbul = client.get("/v1/products/STD-FLEX").json()
+    kaz = client.get("/v1/products/DLX-FLEX").json()
+
+    assert (istanbul["hotel_id"], istanbul["hotel_name"], istanbul["region"]) == ("IST", "Adempira İstanbul", "İstanbul")
+    assert (kaz["hotel_id"], kaz["hotel_name"], kaz["region"]) == ("KAZ", "Adempira Kaz Dağları", "Kaz Dağları")

@@ -1,4 +1,4 @@
-"""FastAPI application for the Mock Hotel API."""
+"""FastAPI application for the Mock OTA API."""
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
@@ -6,10 +6,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from hotel_api import __version__
-from hotel_api.api import health, v1
-from hotel_api.catalog import Catalog, load_catalog
-from hotel_api.config import get_settings
+from ota_api import __version__
+from ota_api.api import health, v1
+from ota_api.catalog import Catalog, load_catalog
+from ota_api.config import get_settings
 
 
 def create_app(catalog: Catalog | None = None) -> FastAPI:
@@ -17,10 +17,10 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
     catalog = catalog or load_catalog(get_settings().catalog_path)
 
     app = FastAPI(
-        title="Mock Hotel API",
+        title="Mock OTA API",
         description=(
-            "Read-only data of a fictional hotel company for the AI Evaluation Service. "
-            "It never creates or changes bookings. Every response contains `data_version`."
+            "Read-only data of a fictional online travel agency (OTA) for the AI Evaluation Service: "
+            "the hotel rooms it sells, their prices and its call procedures. It never creates or changes bookings. Every response contains `data_version`."
         ),
         version=__version__,
     )

@@ -2,8 +2,8 @@ import json
 
 from fastapi.testclient import TestClient
 
-from hotel_api.catalog import CATALOG_FILE, Catalog
-from hotel_api.main import create_app
+from ota_api.catalog import CATALOG_FILE, Catalog
+from ota_api.main import create_app
 
 # Frozen contract: the SCRUM-28 transcripts, answer key and the precheck (SCRUM-76) use these IDs.
 FROZEN_PRODUCT_IDS = ["STD-FLEX", "STD-NRF", "DLX-FLEX", "DLX-NRF", "FAM-FLEX"]
@@ -14,7 +14,7 @@ def test_list_products_returns_the_seed_catalog(client):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data_version"] == "v1"
+    assert body["data_version"] == "v2"
     assert [p["product_id"] for p in body["products"]] == FROZEN_PRODUCT_IDS
 
 
@@ -32,6 +32,8 @@ def test_each_item_has_the_fields_precheck_maps_with(client):
     assert products[3] == {
         "product_id": "DLX-NRF",
         "name": "Kaz Dağları Superior Oda - Yarım Pansiyon Taksit",
+        "hotel_id": "KAZ",
+        "hotel_name": "Adempira Kaz Dağları",
         "room_type": "DLX",
         "room_name": "Kaz Dağları Superior Oda",
         "rate_plan": "NRF",
@@ -55,4 +57,4 @@ def test_catalog_without_products_returns_an_empty_list():
     response = client.get("/v1/products")
 
     assert response.status_code == 200
-    assert response.json() == {"data_version": "v1", "products": []}
+    assert response.json() == {"data_version": "v2", "products": []}
