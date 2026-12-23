@@ -1,4 +1,4 @@
-from hotel_api import __version__
+from ota_api import __version__
 
 
 def test_health_returns_200_with_service_info(client):
@@ -7,7 +7,7 @@ def test_health_returns_200_with_service_info(client):
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
-        "service": "mock-hotel-api",
+        "service": "mock-ota-api",
         "version": __version__,
-        "data_version": "v1",
+        "data_version": "v2",
     }

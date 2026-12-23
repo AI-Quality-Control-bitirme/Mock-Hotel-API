@@ -14,7 +14,7 @@ def test_friday_and_saturday_nights_use_the_weekend_price(client):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data_version"] == "v1"
+    assert body["data_version"] == "v2"
     assert [(n["night_of"], n["weekday"], n["weekend"], n["price"]) for n in body["nights"]] == [
         ("2026-12-10", "Thursday", False, 16500),
         ("2026-12-11", "Friday", True, 16500),
@@ -67,7 +67,7 @@ def test_impossible_stay_returns_422_with_message(client, arrival, departure, me
     response = availability(client, "STD-FLEX", arrival, departure)
 
     assert response.status_code == 422
-    assert response.json() == {"detail": message, "data_version": "v1"}
+    assert response.json() == {"detail": message, "data_version": "v2"}
 
 
 @pytest.mark.parametrize(
@@ -83,5 +83,5 @@ def test_invalid_or_missing_dates_return_422(client, params):
 
     assert response.status_code == 422
     body = response.json()
-    assert body["data_version"] == "v1"
+    assert body["data_version"] == "v2"
     assert body["detail"][0]["loc"][0] == "query"

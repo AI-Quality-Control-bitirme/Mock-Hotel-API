@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from hotel_api.catalog import CATALOG_FILE
+from ota_api.catalog import CATALOG_FILE
 
 LogLevel = Literal["critical", "error", "warning", "info", "debug"]
 

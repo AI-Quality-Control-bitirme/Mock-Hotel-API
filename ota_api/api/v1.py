@@ -5,9 +5,9 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from hotel_api.api.deps import get_catalog
-from hotel_api.catalog import Catalog, NotFoundError
-from hotel_api.schemas import Availability, Error, Procedure, Product, ProductList
+from ota_api.api.deps import get_catalog
+from ota_api.catalog import Catalog, NotFoundError
+from ota_api.schemas import Availability, Error, Hotel, Procedure, Product, ProductList
 
 MAX_NIGHTS = 30
 
@@ -15,7 +15,7 @@ router = APIRouter(
     prefix="/v1",
     tags=["v1"],
     responses={
-        status.HTTP_404_NOT_FOUND: {"model": Error, "description": "Unknown product ID or call type."},
+        status.HTTP_404_NOT_FOUND: {"model": Error, "description": "Unknown product ID, hotel ID or call type."},
         422: {"model": Error, "description": "Invalid input."},
     },
 )
@@ -31,13 +31,13 @@ def _not_found(exc: NotFoundError) -> HTTPException:
 
 @router.get("/products", response_model=ProductList, summary="list_products")
 def list_products(catalog: Catalog = Depends(get_catalog)) -> dict[str, Any]:
-    """All catalog products, so the precheck can map the rooms and rate plans discussed to product IDs."""
+    """All catalog products, so the precheck can map the hotels, rooms and rate plans discussed to product IDs."""
     return _versioned(catalog, {"products": catalog.list_products()})
 
 
 @router.get("/products/{product_id}", response_model=Product, summary="get_product")
 def get_product(product_id: str, catalog: Catalog = Depends(get_catalog)) -> dict[str, Any]:
-    """Room type and rate plan of a product: prices, breakfast, cancellation and modification terms."""
+    """Hotel, room type and rate plan of a product: prices, breakfast, cancellation and modification terms."""
     try:
         return _versioned(catalog, catalog.get_product(product_id))
     except NotFoundError as exc:
@@ -58,6 +58,15 @@ def get_availability(
         raise HTTPException(status_code=422, detail=f"the stay may be at most {MAX_NIGHTS} nights")
     try:
         return _versioned(catalog, catalog.get_availability(product_id, arrival_date, departure_date))
+    except NotFoundError as exc:
+        raise _not_found(exc) from exc
+
+
+@router.get("/hotels/{hotel_id}", response_model=Hotel, summary="get_hotel")
+def get_hotel(hotel_id: str, catalog: Catalog = Depends(get_catalog)) -> dict[str, Any]:
+    """Facilities of a hotel the agency sells. The hotel IDs come with the products."""
+    try:
+        return _versioned(catalog, catalog.get_hotel(hotel_id))
     except NotFoundError as exc:
         raise _not_found(exc) from exc
 

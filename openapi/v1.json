@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Mock Hotel API",
-    "description": "Read-only data of a fictional hotel company for the AI Evaluation Service. It never creates or changes bookings. Every response contains `data_version`.",
-    "version": "0.1.0"
+    "title": "Mock OTA API",
+    "description": "Read-only data of a fictional online travel agency (OTA) for the AI Evaluation Service: the hotel rooms it sells, their prices and its call procedures. It never creates or changes bookings. Every response contains `data_version`.",
+    "version": "0.2.0"
   },
   "paths": {
     "/health": {
@@ -34,7 +34,7 @@
           "v1"
         ],
         "summary": "list_products",
-        "description": "All catalog products, so the precheck can map the rooms and rate plans discussed to product IDs.",
+        "description": "All catalog products, so the precheck can map the hotels, rooms and rate plans discussed to product IDs.",
         "operationId": "list_products_v1_products_get",
         "responses": {
           "200": {
@@ -48,7 +48,7 @@
             }
           },
           "404": {
-            "description": "Unknown product ID or call type.",
+            "description": "Unknown product ID, hotel ID or call type.",
             "content": {
               "application/json": {
                 "schema": {
@@ -76,7 +76,7 @@
           "v1"
         ],
         "summary": "get_product",
-        "description": "Room type and rate plan of a product: prices, breakfast, cancellation and modification terms.",
+        "description": "Hotel, room type and rate plan of a product: prices, breakfast, cancellation and modification terms.",
         "operationId": "get_product_v1_products__product_id__get",
         "parameters": [
           {
@@ -101,7 +101,7 @@
             }
           },
           "404": {
-            "description": "Unknown product ID or call type.",
+            "description": "Unknown product ID, hotel ID or call type.",
             "content": {
               "application/json": {
                 "schema": {
@@ -178,7 +178,60 @@
             }
           },
           "404": {
-            "description": "Unknown product ID or call type.",
+            "description": "Unknown product ID, hotel ID or call type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hotels/{hotel_id}": {
+      "get": {
+        "tags": [
+          "v1"
+        ],
+        "summary": "get_hotel",
+        "description": "Facilities of a hotel the agency sells. The hotel IDs come with the products.",
+        "operationId": "get_hotel_v1_hotels__hotel_id__get",
+        "parameters": [
+          {
+            "name": "hotel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Hotel Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hotel"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown product ID, hotel ID or call type.",
             "content": {
               "application/json": {
                 "schema": {
@@ -231,7 +284,7 @@
             }
           },
           "404": {
-            "description": "Unknown product ID or call type.",
+            "description": "Unknown product ID, hotel ID or call type.",
             "content": {
               "application/json": {
                 "schema": {
@@ -261,9 +314,9 @@
           "data_version": {
             "type": "string",
             "title": "Data Version",
-            "description": "Version of the seeded hotel data the answer was read from.",
+            "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v1"
+              "v2"
             ]
           },
           "product_id": {
@@ -319,9 +372,9 @@
           "data_version": {
             "type": "string",
             "title": "Data Version",
-            "description": "Version of the seeded hotel data the answer was read from.",
+            "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v1"
+              "v2"
             ]
           },
           "detail": {
@@ -353,9 +406,9 @@
           "data_version": {
             "type": "string",
             "title": "Data Version",
-            "description": "Version of the seeded hotel data the answer was read from.",
+            "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v1"
+              "v2"
             ]
           },
           "status": {
@@ -382,6 +435,55 @@
           "version"
         ],
         "title": "Health"
+      },
+      "Hotel": {
+        "properties": {
+          "data_version": {
+            "type": "string",
+            "title": "Data Version",
+            "description": "Version of the seeded data the answer was read from.",
+            "examples": [
+              "v2"
+            ]
+          },
+          "hotel_id": {
+            "type": "string",
+            "title": "Hotel Id",
+            "examples": [
+              "IST"
+            ]
+          },
+          "hotel_name": {
+            "type": "string",
+            "title": "Hotel Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "facilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Facilities",
+            "description": "What the agency has on record. A facility that is not listed is unknown, not absent.",
+            "examples": [
+              [
+                "Kapalı termal havuz"
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "data_version",
+          "hotel_id",
+          "hotel_name",
+          "region",
+          "facilities"
+        ],
+        "title": "Hotel"
       },
       "Night": {
         "properties": {
@@ -422,9 +524,9 @@
           "data_version": {
             "type": "string",
             "title": "Data Version",
-            "description": "Version of the seeded hotel data the answer was read from.",
+            "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v1"
+              "v2"
             ]
           },
           "call_type": {
@@ -470,9 +572,9 @@
           "data_version": {
             "type": "string",
             "title": "Data Version",
-            "description": "Version of the seeded hotel data the answer was read from.",
+            "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v1"
+              "v2"
             ]
           },
           "product_id": {
@@ -481,6 +583,18 @@
             "examples": [
               "DLX-NRF"
             ]
+          },
+          "hotel_id": {
+            "type": "string",
+            "title": "Hotel Id"
+          },
+          "hotel_name": {
+            "type": "string",
+            "title": "Hotel Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
           },
           "room_type": {
             "type": "string",
@@ -548,6 +662,9 @@
         "required": [
           "data_version",
           "product_id",
+          "hotel_id",
+          "hotel_name",
+          "region",
           "room_type",
           "room_name",
           "view",
@@ -570,9 +687,9 @@
           "data_version": {
             "type": "string",
             "title": "Data Version",
-            "description": "Version of the seeded hotel data the answer was read from.",
+            "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v1"
+              "v2"
             ]
           },
           "products": {
@@ -608,6 +725,21 @@
               "Deluxe Deniz Manzaralı Oda - İadesiz Fiyat"
             ]
           },
+          "hotel_id": {
+            "type": "string",
+            "title": "Hotel Id",
+            "examples": [
+              "KAZ"
+            ]
+          },
+          "hotel_name": {
+            "type": "string",
+            "title": "Hotel Name",
+            "description": "The hotel that owns the room.",
+            "examples": [
+              "Adempira Kaz Dağları"
+            ]
+          },
           "room_type": {
             "type": "string",
             "title": "Room Type",
@@ -635,6 +767,8 @@
         "required": [
           "product_id",
           "name",
+          "hotel_id",
+          "hotel_name",
           "room_type",
           "room_name",
           "rate_plan",

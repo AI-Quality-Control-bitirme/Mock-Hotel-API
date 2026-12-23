@@ -2,12 +2,12 @@
 
 from fastapi import APIRouter, Depends
 
-from hotel_api import __version__
-from hotel_api.api.deps import get_catalog
-from hotel_api.catalog import Catalog
-from hotel_api.schemas import Health
+from ota_api import __version__
+from ota_api.api.deps import get_catalog
+from ota_api.catalog import Catalog
+from ota_api.schemas import Health
 
-SERVICE_NAME = "mock-hotel-api"
+SERVICE_NAME = "mock-ota-api"
 
 router = APIRouter(tags=["health"])
 
