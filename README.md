@@ -1,8 +1,8 @@
 # Mock OTA API
 
-A read-only REST API with the data of a fictional online travel agency (OTA), "Adempira" (SoW §6.2 E4, UC06, UC07). The agency sells rooms of several hotels, now Adempira İstanbul and Adempira Kaz Dağları. The AI Evaluation Service checks what the agency's representative said against this data. It is not connected to a real agency or hotel and never creates or changes bookings (SoW §6.3).
+A read-only REST API with the data of a fictional online travel agency (OTA), "Mock OTA" (SoW §6.2 E4, UC06, UC07). The agency sells rooms of several hotels: Adempira İstanbul, Kaz Dağları and Hattuşa Termal. The AI Evaluation Service checks what the agency's representative said against this data. It is not connected to a real agency or hotel and never creates or changes bookings (SoW §6.3).
 
-The SoW calls this service "mock hotel API". It is the same service: the callers are customers of an agency, so the data is organised by agency and hotel.
+The service is the Mock OTA API. Callers are customers of an agency, so the data is organised by agency and hotel.
 
 It is a separate service (SoW E4) with its own dependencies, tests, container and `/health`, so it can be redeployed without the other services (AC12). The code was first reviewed as [AIP-Service PR #7](https://github.com/AI-Quality-Control-bitirme/AIP-Service/pull/7) and moved to this repository unchanged.
 
@@ -68,7 +68,7 @@ The contract is committed in [`openapi/v1.json`](openapi/v1.json). There are onl
 
 ## Seed data
 
-`ota_api/data/catalog.json` has the `agency`, its `hotels`, the `room_types` of each hotel, `rate_plans`, `products` (a room type with a rate plan) and the agency's call `procedures`. Prices, terms and hotel facilities follow the recorded development calls (SCRUM-109, SCRUM-97). No call describes Adempira Kaz Dağları, so its facilities are empty. The product IDs `STD-FLEX`, `STD-NRF`, `DLX-FLEX`, `DLX-NRF` and `FAM-FLEX` are a contract: the SCRUM-28 transcripts and the precheck are written against them. Later versions only add products, fields and dates, and change `data_version`.
+`ota_api/data/catalog.json` has the `agency`, its `hotels`, the `room_types` of each hotel, `rate_plans`, `products` (a room type with a rate plan) and the agency's call `procedures`. Prices, terms and hotel facilities follow the recorded development calls (SCRUM-109, SCRUM-97). The Kaz Dağları call names that hotel; Hattuşa Termal is the Ankara hotel of the same agency. The product IDs `STD-FLEX`, `STD-NRF`, `DLX-FLEX`, `DLX-NRF` and `FAM-FLEX` are a contract: the SCRUM-28 transcripts and the precheck are written against them. Later versions only add products, fields and dates, and change `data_version`.
 
 `v2` split the single company of `v1` into an agency and its hotels, added `hotel_id`, `hotel_name` and `region` to the products, and renamed the procedure step `greet_with_hotel_and_name` to `greet_with_agency_and_name`. The paths did not change.
 

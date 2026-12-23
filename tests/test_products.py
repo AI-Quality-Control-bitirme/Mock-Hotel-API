@@ -43,5 +43,5 @@ def test_product_tells_which_hotel_the_agency_sells(client):
     ankara = client.get("/v1/products/ANK-HB").json()
 
     assert (istanbul["hotel_id"], istanbul["hotel_name"], istanbul["region"]) == ("IST", "Adempira İstanbul", "İstanbul")
-    assert (kaz["hotel_id"], kaz["hotel_name"], kaz["region"]) == ("KAZ", "Adempira Kaz Dağları", "Kaz Dağları")
+    assert (kaz["hotel_id"], kaz["hotel_name"], kaz["region"]) == ("KAZ", "Kaz Dağları", "Kaz Dağları")
     assert (ankara["hotel_id"], ankara["hotel_name"], ankara["region"]) == ("ANK", "Hattuşa Termal", "Ankara")

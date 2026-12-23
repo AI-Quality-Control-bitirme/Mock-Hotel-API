@@ -21,7 +21,7 @@ def test_kaz_and_ankara_hotels_are_listed(client):
     kaz = client.get("/v1/hotels/KAZ").json()
     ankara = client.get("/v1/hotels/ANK").json()
 
-    assert kaz["hotel_name"] == "Adempira Kaz Dağları"
+    assert kaz["hotel_name"] == "Kaz Dağları"
     assert "Superior oda" in kaz["facilities"]
     assert ankara["hotel_name"] == "Hattuşa Termal"
     assert "Termal tesis" in ankara["facilities"]

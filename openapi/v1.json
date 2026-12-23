@@ -870,7 +870,7 @@
             "title": "Hotel Name",
             "description": "The hotel that owns the room.",
             "examples": [
-              "Adempira Kaz Dağları"
+              "Kaz Dağları"
             ]
           },
           "room_type": {
