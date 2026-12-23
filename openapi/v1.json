@@ -3,7 +3,7 @@
   "info": {
     "title": "Mock OTA API",
     "description": "Read-only data of a fictional online travel agency (OTA) for the AI Evaluation Service: the hotel rooms it sells, their prices and its call procedures. It never creates or changes bookings. Every response contains `data_version`.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "paths": {
     "/health": {
@@ -316,7 +316,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "product_id": {
@@ -352,6 +352,74 @@
           "currency": {
             "type": "string",
             "title": "Currency"
+          },
+          "board": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Board"
+          },
+          "card_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Total"
+          },
+          "wire_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wire Total"
+          },
+          "remaining_rooms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Rooms"
+          },
+          "quoted_occupancy": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quoted Occupancy"
+          },
+          "payment": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment"
           }
         },
         "type": "object",
@@ -374,7 +442,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "detail": {
@@ -408,7 +476,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "status": {
@@ -443,7 +511,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "hotel_id": {
@@ -473,6 +541,13 @@
                 "Kapalı termal havuz"
               ]
             ]
+          },
+          "policies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Policies"
           }
         },
         "type": "object",
@@ -526,7 +601,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "call_type": {
@@ -574,14 +649,14 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "product_id": {
             "type": "string",
             "title": "Product Id",
             "examples": [
-              "DLX-NRF"
+              "KAZ-SUP"
             ]
           },
           "hotel_id": {
@@ -656,6 +731,63 @@
           "modification": {
             "type": "string",
             "title": "Modification"
+          },
+          "board": {
+            "type": "string",
+            "title": "Board"
+          },
+          "quoted_occupancy": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quoted Occupancy"
+          },
+          "payment": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment"
+          },
+          "program": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Program"
+          },
+          "stay_quotes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Stay Quotes"
+          },
+          "facilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Facilities"
+          },
+          "policies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Policies"
           }
         },
         "type": "object",
@@ -678,7 +810,8 @@
           "breakfast_included",
           "breakfast_addon_per_person_per_night",
           "cancellation",
-          "modification"
+          "modification",
+          "board"
         ],
         "title": "Product"
       },
@@ -689,7 +822,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v2"
+              "v3"
             ]
           },
           "products": {
@@ -715,14 +848,14 @@
             "title": "Product Id",
             "description": "Use with get_product and get_availability.",
             "examples": [
-              "DLX-NRF"
+              "KAZ-SUP"
             ]
           },
           "name": {
             "type": "string",
             "title": "Name",
             "examples": [
-              "Deluxe Deniz Manzaralı Oda - İadesiz Fiyat"
+              "Kaz Dağları Superior Oda - Yarım Pansiyon"
             ]
           },
           "hotel_id": {
@@ -744,7 +877,7 @@
             "type": "string",
             "title": "Room Type",
             "examples": [
-              "DLX"
+              "SUP"
             ]
           },
           "room_name": {

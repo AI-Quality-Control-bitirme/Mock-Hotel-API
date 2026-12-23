@@ -5,8 +5,7 @@ from fastapi.testclient import TestClient
 from ota_api.catalog import CATALOG_FILE, Catalog
 from ota_api.main import create_app
 
-# Frozen contract: the SCRUM-28 transcripts, answer key and the precheck (SCRUM-76) use these IDs.
-FROZEN_PRODUCT_IDS = ["STD-FLEX", "STD-NRF", "DLX-FLEX", "DLX-NRF", "FAM-FLEX"]
+FROZEN_PRODUCT_IDS = ["IST-NYE", "KAZ-SUP", "ANK-HB"]
 
 
 def test_list_products_returns_the_seed_catalog(client):
@@ -14,7 +13,7 @@ def test_list_products_returns_the_seed_catalog(client):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data_version"] == "v2"
+    assert body["data_version"] == "v3"
     assert [p["product_id"] for p in body["products"]] == FROZEN_PRODUCT_IDS
 
 
@@ -29,15 +28,15 @@ def test_product_ids_match_the_seed_file(client):
 def test_each_item_has_the_fields_precheck_maps_with(client):
     products = client.get("/v1/products").json()["products"]
 
-    assert products[3] == {
-        "product_id": "DLX-NRF",
-        "name": "Kaz Dağları Superior Oda - Yarım Pansiyon Taksit",
+    assert products[1] == {
+        "product_id": "KAZ-SUP",
+        "name": "Kaz Dağları Superior Oda - Yarım Pansiyon",
         "hotel_id": "KAZ",
         "hotel_name": "Adempira Kaz Dağları",
-        "room_type": "DLX",
+        "room_type": "SUP",
         "room_name": "Kaz Dağları Superior Oda",
-        "rate_plan": "NRF",
-        "rate_plan_name": "Yarım Pansiyon Taksit",
+        "rate_plan": "HB",
+        "rate_plan_name": "Yarım Pansiyon",
     }
 
 
@@ -57,4 +56,4 @@ def test_catalog_without_products_returns_an_empty_list():
     response = client.get("/v1/products")
 
     assert response.status_code == 200
-    assert response.json() == {"data_version": "v2", "products": []}
+    assert response.json() == {"data_version": "v3", "products": []}

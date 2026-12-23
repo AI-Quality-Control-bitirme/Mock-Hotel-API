@@ -48,7 +48,7 @@ def test_procedure_result_is_a_copy():
 
 def test_room_type_of_an_unknown_hotel_is_rejected():
     data = seed()
-    data["room_types"]["STD"]["hotel_id"] = "XXX"
+    data["room_types"]["NYE"]["hotel_id"] = "XXX"
 
-    with pytest.raises(CatalogError, match="STD: unknown hotel_id XXX"):
+    with pytest.raises(CatalogError, match="NYE: unknown hotel_id XXX"):
         Catalog(data)
