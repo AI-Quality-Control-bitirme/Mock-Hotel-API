@@ -32,7 +32,7 @@ def test_each_item_has_the_fields_precheck_maps_with(client):
         "product_id": "KAZ-SUP",
         "name": "Kaz Dağları Superior Oda - Yarım Pansiyon",
         "hotel_id": "KAZ",
-        "hotel_name": "Adempira Kaz Dağları",
+        "hotel_name": "Kaz Dağları",
         "room_type": "SUP",
         "room_name": "Kaz Dağları Superior Oda",
         "rate_plan": "HB",

@@ -1,9 +1,9 @@
 {
   "data_version": "v3",
   "agency": {
-    "name": "Adempira",
+    "name": "Mock OTA",
     "currency": "TRY",
-    "note": "Online seyahat acentesi (OTA). Birden fazla otel satar. Demo çağrı kayıtlarına göre: İstanbul yılbaşı IST-NYE, Kaz Dağları Superior KAZ-SUP, Ankara termal ANK-HB."
+    "note": "Online seyahat acentesi (OTA). Sattığı oteller: Adempira İstanbul (IST-NYE), Kaz Dağları (KAZ-SUP), Hattuşa Termal (ANK-HB)."
   },
   "hotels": {
     "IST": {
@@ -26,7 +26,7 @@
       ]
     },
     "KAZ": {
-      "name": "Adempira Kaz Dağları",
+      "name": "Kaz Dağları",
       "region": "Kaz Dağları",
       "facilities": [
         "Yarım pansiyon",

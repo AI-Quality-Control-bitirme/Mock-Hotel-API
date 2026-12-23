@@ -16,7 +16,7 @@ class ProductSummary(BaseModel):
     product_id: str = Field(examples=["KAZ-SUP"], description="Use with get_product and get_availability.")
     name: str = Field(examples=["Kaz Dağları Superior Oda - Yarım Pansiyon"])
     hotel_id: str = Field(examples=["KAZ"])
-    hotel_name: str = Field(description="The hotel that owns the room.", examples=["Adempira Kaz Dağları"])
+    hotel_name: str = Field(description="The hotel that owns the room.", examples=["Kaz Dağları"])
     room_type: str = Field(examples=["SUP"])
     room_name: str
     rate_plan: str = Field(examples=["NRF"])
