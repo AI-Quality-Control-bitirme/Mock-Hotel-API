@@ -13,11 +13,11 @@ AIP-Service reads the agency's data through `OtaData` (`app/tools/ota_data.py`).
 | `get_procedure(call_type)` | `GET /v1/procedures/{call_type}` | |
 | `company_name` | – | Comes from the company settings of Admin-Backend. |
 
-`HttpOtaData` drops `data_version` from each body, so the tool results are the same as the fixture's.
+`HttpOtaData` drops `data_version` from each body, keeping the version for consistency checks. Only the dated availability response provides prices. Check `all_nights_available` before using `card_total` and `wire_total`. These totals are null on incomplete or closed stays. The console uses the equivalent `/quote` endpoint.
 
 ## Errors
 
-All error bodies are `{"detail": ..., "data_version": "v2"}`.
+All error bodies are `{"detail": ..., "data_version": "v4"}`.
 
 - `404` (unknown product ID, hotel ID or call type): `ToolError(detail)`, e.g. `Unknown product_id: FAM-NRF`.
 - `422` (invalid input): `ToolError` too, with the `detail` when it is a text.

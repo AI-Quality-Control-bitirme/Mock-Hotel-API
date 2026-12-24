@@ -1,16 +1,15 @@
 {
-  "data_version": "v3",
+  "data_version": "v4",
   "agency": {
     "name": "Mock OTA",
     "currency": "TRY",
-    "note": "Online seyahat acentesi (OTA). Sattığı oteller: Adempira İstanbul (IST-NYE), Kaz Dağları (KAZ-SUP), Hattuşa Termal (ANK-HB)."
+    "note": "Online seyahat acentesi (OTA). Sattığı oteller: Adempira İstanbul (1001), Kaz Dağları (1002), Hattuşa Termal (1003)."
   },
   "hotels": {
     "IST": {
       "name": "Adempira İstanbul",
       "region": "İstanbul",
       "facilities": [
-        "Yarım pansiyon, açık büfe",
         "16:00-17:00 ikram çay saati",
         "Kapalı termal havuz",
         "Yüzme havuzu",
@@ -18,7 +17,8 @@
         "Havuzlar karma hizmet verir",
         "Kadınlara özel hamam ve havuz",
         "Türk hamamı ücretsiz",
-        "Çocuklara özel yemek ve eğlence programı"
+        "Çocuklara özel yemek ve eğlence programı",
+        "Açık büfe"
       ],
       "policies": [
         "Evlilik cüzdanı şartı yoktur; kadın ve erkek birlikte konaklayabilir.",
@@ -28,10 +28,7 @@
     "KAZ": {
       "name": "Kaz Dağları",
       "region": "Kaz Dağları",
-      "facilities": [
-        "Yarım pansiyon",
-        "Superior oda"
-      ],
+      "facilities": [],
       "policies": []
     },
     "ANK": {
@@ -56,58 +53,47 @@
       "name": "İstanbul Yılbaşı Paketi",
       "hotel_id": "IST",
       "view": "termal tesis",
-      "max_guests": 3,
-      "weekday_price": 16500,
-      "weekend_price": 16500,
-      "sold_out_nights": []
+      "max_guests": 3
     },
     "SUP": {
       "name": "Kaz Dağları Superior Oda",
       "hotel_id": "KAZ",
       "view": "Kaz Dağları",
-      "max_guests": 3,
-      "weekday_price": 13780,
-      "weekend_price": 13780,
-      "sold_out_nights": []
+      "max_guests": 3
     },
     "ANKHB": {
-      "name": "Ankara Termal Yarım Pansiyon",
+      "name": "Ankara Termal Standart Oda",
       "hotel_id": "ANK",
       "view": "termal tesis",
-      "max_guests": 3,
-      "weekday_price": 12000,
-      "weekend_price": 12000,
-      "sold_out_nights": []
+      "max_guests": 3
     }
   },
   "rate_plans": {
-    "HB": {
+    "1001-PLAN": {
       "name": "Yarım Pansiyon",
-      "discount_percent": 0,
-      "breakfast_included": true,
-      "cancellation": "İstanbul yılbaşı paketinde 30 Aralık'a kadar ücretsiz iptal. İptalde ödenen tutar iade edilir.",
+      "cancellation": "İstanbul yılbaşı paketinde 15 Aralık'a kadar ücretsiz iptal. İptalde ödenen tutar iade edilir.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
+    },
+    "1002-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten en az 48 saat önce ücretsiz iptal. Sonrasında ilk gece bedeli kesilir.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
+    },
+    "1003-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten en az 48 saat önce ücretsiz iptal. Sonrasında ilk gece bedeli kesilir.",
       "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
     }
   },
   "products": [
     {
-      "product_id": "IST-NYE",
+      "product_id": "1001",
       "room_type": "NYE",
-      "rate_plan": "HB",
-      "board": "Yarım pansiyon",
-      "quoted_occupancy": {
-        "adults": 2,
-        "children": 1,
-        "child_birth_date": "2024-07-05"
-      },
+      "rate_plan": "1001-PLAN",
       "payment": {
-        "card_total": 55000,
-        "wire_total": 49500,
-        "max_installments": 6,
-        "installments_interest_free": true,
         "wire_discount_percent": 11,
-        "currency": "TRY",
-        "note": "2 yetişkin 1 çocuk, 3 gece 4 gün. Taksitli kart 55000 TL, tek çekim havale ek yüzde 11 indirimle 49500 TL."
+        "max_installments": 6,
+        "installments_interest_free": true
       },
       "program": [
         "İlk gece Melak Tibet Orkestrası",
@@ -116,61 +102,53 @@
         "İkinci gün Mustafa Altuntaş ve Çiğdem Karagün canlı müzik",
         "Son akşam Necati ve Saykolar konseri"
       ],
-      "stay_quotes": [
-        {
-          "arrival_date": "2026-12-31",
-          "departure_date": "2027-01-03",
-          "adults": 2,
-          "children": 1,
-          "card_total": 55000,
-          "wire_total": 49500,
-          "remaining_rooms": 5,
-          "board": "Yarım pansiyon"
+      "daily_rates": {
+        "2026-12-31": {
+          "rooms": 5,
+          "price": 19000
+        },
+        "2027-01-01": {
+          "rooms": 5,
+          "price": 19000
+        },
+        "2027-01-02": {
+          "rooms": 5,
+          "price": 19000
         }
-      ]
+      }
     },
     {
-      "product_id": "KAZ-SUP",
+      "product_id": "1002",
       "room_type": "SUP",
-      "rate_plan": "HB",
-      "board": "Yarım pansiyon",
-      "quoted_occupancy": {
-        "adults": 2,
-        "children": 1,
-        "child_birth_date": "2018-04-27"
-      },
+      "rate_plan": "1002-PLAN",
       "payment": {
-        "card_total": 30620,
-        "wire_total": 27560,
-        "max_installments": 6,
-        "installments_interest_free": true,
         "wire_discount_percent": 10,
-        "currency": "TRY",
-        "note": "2 yetişkin 1 çocuk, 2 gece. Yüzde 10 indirimli kart 30620 TL, havale 27560 TL."
+        "max_installments": 6,
+        "installments_interest_free": true
       },
       "program": [],
-      "stay_quotes": [
-        {
-          "arrival_date": "2027-01-01",
-          "departure_date": "2027-01-03",
-          "adults": 2,
-          "children": 1,
-          "card_total": 30620,
-          "wire_total": 27560,
-          "remaining_rooms": 3,
-          "board": "Yarım pansiyon"
+      "daily_rates": {
+        "2027-01-01": {
+          "rooms": 3,
+          "price": 16000
+        },
+        "2027-01-02": {
+          "rooms": 3,
+          "price": 16000
         }
-      ]
+      }
     },
     {
-      "product_id": "ANK-HB",
+      "product_id": "1003",
       "room_type": "ANKHB",
-      "rate_plan": "HB",
-      "board": "Yarım pansiyon",
-      "quoted_occupancy": null,
-      "payment": null,
+      "rate_plan": "1003-PLAN",
+      "payment": {
+        "wire_discount_percent": 0,
+        "max_installments": 1,
+        "installments_interest_free": true
+      },
       "program": [],
-      "stay_quotes": []
+      "daily_rates": {}
     }
   ],
   "procedures": {
@@ -252,5 +230,6 @@
         "description": "Somut bir sonraki adım ve zaman bilgisi vermek."
       }
     ]
-  }
+  },
+  "schema_version": 4
 }

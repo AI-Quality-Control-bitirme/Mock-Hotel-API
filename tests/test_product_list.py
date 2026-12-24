@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from ota_api.catalog import CATALOG_FILE, Catalog
 from ota_api.main import create_app
 
-FROZEN_PRODUCT_IDS = ["IST-NYE", "KAZ-SUP", "ANK-HB"]
+FROZEN_PRODUCT_IDS = ["1001", "1002", "1003"]
 
 
 def test_list_products_returns_the_seed_catalog(client):
@@ -13,7 +13,7 @@ def test_list_products_returns_the_seed_catalog(client):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data_version"] == "v3"
+    assert body["data_version"] == "v4"
     assert [p["product_id"] for p in body["products"]] == FROZEN_PRODUCT_IDS
 
 
@@ -29,13 +29,13 @@ def test_each_item_has_the_fields_precheck_maps_with(client):
     products = client.get("/v1/products").json()["products"]
 
     assert products[1] == {
-        "product_id": "KAZ-SUP",
+        "product_id": "1002",
         "name": "Kaz Dağları Superior Oda - Yarım Pansiyon",
         "hotel_id": "KAZ",
         "hotel_name": "Kaz Dağları",
         "room_type": "SUP",
         "room_name": "Kaz Dağları Superior Oda",
-        "rate_plan": "HB",
+        "rate_plan": "1002-PLAN",
         "rate_plan_name": "Yarım Pansiyon",
     }
 
@@ -56,4 +56,4 @@ def test_catalog_without_products_returns_an_empty_list():
     response = client.get("/v1/products")
 
     assert response.status_code == 200
-    assert response.json() == {"data_version": "v3", "products": []}
+    assert response.json() == {"data_version": "v4", "products": []}

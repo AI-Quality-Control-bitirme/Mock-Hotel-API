@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock OTA · Acentem</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#136b60"/><circle cx="23" cy="11" r="4" fill="#f5cc73"/><path d="M5 24 14 11l7 10 4-5 6 8M6 28q6-3 12-1t12-1" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg>Mock OTA</div>
+  <nav>
+    <small>ACENTE YÖNETİMİ</small>
+    <button data-view="rates" class="active"><svg><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2"/></svg>Fiyat girişi</button>
+    <button data-view="products"><svg><path d="M3 21h18M5 21V3h10v18m0-13h5v13M9 7h2m-2 4h2m-2 4h2"/></svg>Oteller</button>
+    <button data-view="quote"><svg><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg>Teklif hesapla</button>
+    <button data-view="recordings"><svg><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>Kayıtlar</button>
+    <button data-view="upload"><svg><path d="M4 14v6h16v-6M12 15V3m-5 5 5-5 5 5"/></svg>Ses kaydı yükle</button>
+    <button data-view="tools"><svg><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7z"/></svg>Toollar</button>
+  </nav>
+  <footer><a href="/docs" target="_blank">API belgeleri ↗</a><span id="version"></span></footer>
+</aside>
+<main>
+<header><div><small>OPERASYON &nbsp; / &nbsp; KONAKLAMA</small><h1 id="title">Fiyat girişi</h1></div><button class="primary" id="quick">Teklif hesapla ↗</button></header>
+<p id="notice" hidden role="status"></p>
+<section id="rates-view">
+  <div class="panel selector">
+    <div class="hotel-picker"><label>Otel<select id="chosen"></select></label><button id="add-room">+ Oda ekle</button></div>
+    <div class="rail"><button aria-label="Önceki odalar">‹</button><div id="room-tabs"></div><button aria-label="Sonraki odalar">›</button></div>
+    <div class="rail"><button aria-label="Önceki pansiyonlar">‹</button><div id="plan-tabs"></div><button aria-label="Sonraki pansiyonlar">›</button></div>
+    <form id="period">
+      <fieldset><legend>Tarih aralığı</legend><div class="inline"><input aria-label="İlk gece" type="date" id="start" required><span>–</span><input aria-label="Son gece" type="date" id="end" required></div></fieldset>
+      <fieldset><legend>Gün seçimi</legend><div class="inline options"><label><input type="radio" name="days" value="all" checked>Tüm günler</label><label><input type="radio" name="days" value="some">Belirli günler</label></div></fieldset>
+      <fieldset><legend>Minimum gece</legend><div class="inline stepper"><button type="button" id="less" aria-label="Gece azalt">−</button><output id="length">1 gece</output><button type="button" id="more" aria-label="Gece artır">+</button></div></fieldset>
+      <button class="primary">Dönem belirle</button>
+      <div id="weekdays" hidden></div>
+    </form>
+    <p id="period-error" class="message" hidden></p>
+  </div>
+  <div class="panel config">
+    <label>Fiyat girişi<select id="basis"><option value="room">Oda başı</option><option value="person">Kişi başı</option></select></label>
+    <label>Özel yaş aralığı<select id="age"><option value="">Tüm yaşlar</option><option>0-6</option><option>7-12</option><option>13-17</option></select></label>
+    <span id="terms"></span><button id="base">Ödeme koşulları</button>
+  </div>
+  <div class="bar rate-heading"><h2 id="room"></h2><div class="inline"><button id="undo">Geri al</button><button class="primary" id="save-rates">Kaydet</button></div></div>
+  <div class="panel matrix">
+    <div class="bar keys"><b id="range-label"></b><div class="inline"><span class="dot open">Satışa açık</span><span class="dot ask">Sor-sat</span><span class="dot closed">Satışa kapalı</span></div></div>
+    <div id="price-scroll"><div id="price-grid"></div></div>
+    <div class="bar matrix-foot"><span id="changes" role="status"></span><button id="clear-period">Dönemi temizle</button></div>
+    <p id="rate-error" class="message" hidden></p>
+    <p class="help">İlk sütun seçilen tüm günleri değiştirir. Tarih aralığına son gece dahildir. CTA girişe, CTD çıkışa kapatır. Sor-sat fiyatları tesis onayı gerektirir.</p>
+    <p class="help" id="person-help" hidden>Varsayılan fiyatlar kişi başı ücretin tek yetişkin için 1,5 katı, iki yetişkin için 2 katıdır. İlk çocuk %50, sonraki çocuklar %25 öder. Yaş aralığı fiyatı varsa önceliklidir.</p>
+  </div>
+</section>
+<dialog id="hotel-dialog"><form id="hotel-edit">
+<div class="bar"><h2 id="hotel-title">Yeni otel</h2><button type="button" id="hotel-close" aria-label="Kapat">×</button></div>
+<label>Otel adı<input name="hotel_name" required maxlength="150"></label>
+<label>Bölge<input name="region" required maxlength="150"></label>
+<label>Olanaklar<textarea name="facilities" rows="4" placeholder="Her satıra bir olanak"></textarea></label>
+<label>Tesis kuralları<textarea name="policies" rows="4"></textarea></label>
+<p id="hotel-error" class="message" hidden></p><button class="primary">Oteli kaydet</button>
+</form>
+<section id="hotel-rooms"><div class="bar"><h2>Odalar</h2><button class="primary" id="hotel-add-room">+ Oda ekle</button></div><div id="room-list"></div></section></dialog>
+<section id="products-view" class="hidden">
+<div class="panel" id="list"><div class="bar"><h2>Oteller ve odalar</h2><input id="filter" type="search" placeholder="Otel, oda veya ID ara" aria-label="Otel ara"><button class="primary" id="add">+ Otel ekle</button></div><div id="rows"></div></div>
+</section><dialog id="room-dialog"><form id="edit">
+<div class="bar"><h2 id="edit-name"></h2><button type="button" id="back">Vazgeç</button></div>
+<div id="new-fields" hidden><p>Oda ve pansiyon için otomatik ID oluşturulur. Fiyatı ve kontenjanı Fiyat girişi ekranından yönetin.</p>
+</div>
+<h3>Oda ve pansiyon bilgileri</h3><div class="grid">
+<label>Oda adı<input name="room_name" required></label><label>Manzara<input name="view" required></label>
+<label>En fazla misafir<input name="max_guests" type="number" min="1" max="30" required></label>
+<label>Pansiyon<select name="board" required><option>Sadece Oda</option><option>Oda Kahvaltı</option><option>Yarım Pansiyon</option><option>Tam Pansiyon</option><option>Her Şey Dahil</option></select></label></div>
+<h3>Ödeme koşulları</h3>
+<div class="grid payment">
+<label>Havale indirimi (%)<input name="wire_discount_percent" type="number" min="0" max="100" required></label>
+<label>En fazla taksit<input name="max_installments" type="number" min="1" max="36" required></label>
+<label>Taksit koşulu<select name="installments_interest_free"><option value="true">Vade farksız</option><option value="false">Vade farklı</option></select></label>
+</div>
+<label>İptal koşulları<textarea name="cancellation" required></textarea></label>
+<label>Tarih değişikliği<textarea name="modification" required></textarea></label>
+<label>Etkinlik programı<textarea name="program" rows="4"></textarea></label>
+<p id="edit-message" class="message" hidden></p><button class="primary" id="submit-product">Değişiklikleri kaydet</button>
+</form>
+</dialog>
+<section id="quote-view" class="hidden">
+<form class="panel" id="quote">
+<label>Otel ve ürün<select name="product_id" required></select></label>
+<div class="grid"><label>Giriş<input name="arrival_date" type="date" required></label><label>Çıkış<input name="departure_date" type="date" required></label></div>
+<div class="grid"><label>Yetişkin<input type="number" min="1" max="30" name="adults" value="2" required></label>
+<label>Çocuk yaşları<input id="child-ages" placeholder="Örnek 5, 9"></label></div>
+<p>Bir oda için en fazla 30 gece. Çıkış günü ücretlendirilmez.</p>
+<button class="primary">Fiyat hesapla</button></form>
+<div id="result" aria-live="polite"></div>
+</section>
+    <section id="recordings-view" class="hidden">
+      <div id="record-login"></div>
+      <div id="library" class="panel" hidden>
+        <div class="bar">
+          <h2 id="record-count">Çağrı kayıtları</h2>
+          <button id="reload-calls">Yenile</button>
+          <button id="record-logout">Çıkış</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="record-search" aria-label="Kayıt ara" placeholder="Otel, dosya veya ürün ID’si">
+          <select id="phase" aria-label="Değerlendirme durumu">
+            <option value="">Tüm durumlar</option><option value="complete">Tamamlandı</option>
+            <option value="evaluating">Değerlendiriliyor</option><option value="none">Bekliyor</option>
+            <option value="failed">Başarısız</option>
+          </select>
+        </div>
+        <div id="player" hidden><strong id="playing"></strong><audio controls preload="none"></audio></div>
+        <p id="record-error" class="message" role="alert" hidden></p>
+        <div id="record-list" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="upload-view" class="hidden">
+      <form id="login-form" class="panel">
+        <h2>Şirket girişi</h2>
+        <p>Kayıtları dinlemek ve yüklemek için şirket yöneticisi veya İK hesabınızla giriş yapın.</p>
+        <label>E-posta<input name="email" type="email" required autocomplete="username"></label>
+        <label>Parola<input name="password" type="password" required></label>
+        <p id="login-message" class="message" hidden></p>
+        <button type="submit" class="primary">Giriş yap</button>
+      </form>
+
+      <form id="upload-form" class="panel hidden">
+        <div class="panel-top">
+          <h2>Ses kaydı yükle</h2>
+          <button type="button" class="ghost" id="logout">Çıkış</button>
+        </div>
+        <label>Ürün
+          <select name="product_id" required></select>
+        </label>
+        <label>Temsilci
+          <select name="representative_id" required></select>
+        </label>
+        <label>Görüşme tarihi<input name="call_date" type="date" required></label>
+        <label>Ses kaydı (MP3 veya WAV)
+          <input name="audio" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" required>
+        </label>
+        <p id="upload-message" class="message" hidden></p>
+        <button type="submit" class="primary">Yükle</button>
+        <p id="upload-result" class="ok" hidden></p>
+      </form>
+    </section>
+    <section id="tools-view" class="hidden">
+      <p class="lead">AIP değerlendirmesi bu uçları çağırır. Panelde tool adresi olarak Docker içinden <code>http://mock-ota-api:8003</code>, tarayıcıdan <code>http://localhost:8003</code> kullanılır. Ürün kodları katalogdaki sayısal ID’lerdir; eski takma adlar <code>IST-NYE</code>, <code>KAZ-SUP</code> ve <code>ANK-HB</code> sırasıyla 1001, 1002 ve 1003’e çözülür.</p>
+      <article class="panel tool">
+        <div class="bar"><h2>list_products</h2><code>GET /v1/products</code></div>
+        <p>Katalogdaki tüm ürünleri döner: ürün kodu, otel, oda ve pansiyon. Precheck konuşulan tesisi ürün koduna bununla eşler.</p>
+        <p class="example">Örnek: <a href="/v1/products" target="_blank">/v1/products</a></p>
+      </article>
+      <article class="panel tool">
+        <div class="bar"><h2>get_product</h2><code>GET /v1/products/{product_id}</code></div>
+        <p>Bir ürünün otel ve bölgesi, oda tipi, pansiyon, ödeme koşulları, iptal ve tarih değişikliği kurallarını döner. Tarihli fiyat için <code>get_availability</code> kullanılır.</p>
+        <p class="example">Örnek: <a href="/v1/products/1002" target="_blank">/v1/products/1002</a></p>
+      </article>
+      <article class="panel tool">
+        <div class="bar"><h2>get_availability</h2><code>GET /v1/products/{product_id}/availability</code></div>
+        <p>Giriş dahil, çıkış hariç her gece için fiyat, kontenjan ve müsaitlik döner. Kart toplamı, havale toplamı ve kalan oda sayısı buradadır. Kişi başı fiyat için <code>adults</code> ve her çocuk için ayrı <code>child_ages</code> gönderilir. Sor-sat için tesis onayı gerekir. Kapalı veya fiyatsız gece varsa teklif verilemez. En fazla 30 gece.</p>
+        <p class="example">Parametreler: <code>arrival_date</code>, <code>departure_date</code> (YYYY-MM-DD). Örnek: <a href="/v1/products/1002/availability?arrival_date=2027-01-01&amp;departure_date=2027-01-03" target="_blank">/v1/products/1002/availability?arrival_date=2027-01-01&amp;departure_date=2027-01-03</a></p>
+      </article>
+      <article class="panel tool">
+        <div class="bar"><h2>calculate_price</h2><code>GET /v1/products/{product_id}/quote</code></div>
+        <p><code>get_availability</code> ile aynı hesabı yapar. Konsoldaki Teklif hesapla ekranı bu ucu kullanır.</p>
+        <p class="example">Örnek: <a href="/v1/products/1002/quote?arrival_date=2027-01-01&amp;departure_date=2027-01-03" target="_blank">/v1/products/1002/quote?arrival_date=2027-01-01&amp;departure_date=2027-01-03</a></p>
+      </article>
+      <article class="panel tool">
+        <div class="bar"><h2>get_hotel</h2><code>GET /v1/hotels/{hotel_id}</code></div>
+        <p>Acentenin sattığı otelin adı, bölgesi, olanakları ve tesis kurallarını döner. Otel kodu ürün kaydından gelir.</p>
+        <p class="example">Örnek: <a href="/v1/hotels/KAZ" target="_blank">/v1/hotels/KAZ</a></p>
+      </article>
+      <article class="panel tool">
+        <div class="bar"><h2>get_procedure</h2><code>GET /v1/procedures/{call_type}</code></div>
+        <p>Çağrı tipine göre zorunlu adımları döner: <code>enquiry</code>, <code>booking</code>, <code>date_change</code>, <code>cancellation</code>, <code>complaint</code>.</p>
+        <p class="example">Örnek: <a href="/v1/procedures/enquiry" target="_blank">/v1/procedures/enquiry</a></p>
+      </article>
+    </section>
+  </main>
+  <script src="/static/rates.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

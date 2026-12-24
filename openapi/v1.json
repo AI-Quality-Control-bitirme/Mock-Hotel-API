@@ -76,7 +76,7 @@
           "v1"
         ],
         "summary": "get_product",
-        "description": "Hotel, room type and rate plan of a product: prices, breakfast, cancellation and modification terms.",
+        "description": "Hotel, room type and rate plan of a product: use calculate_price for dated quotes. Includes breakfast, cancellation and modification terms.",
         "operationId": "get_product_v1_products__product_id__get",
         "parameters": [
           {
@@ -129,7 +129,7 @@
           "v1"
         ],
         "summary": "get_availability",
-        "description": "Availability and price of each night; Friday and Saturday nights use the weekend price.",
+        "description": "One room, checkout excluded. Only calendar entries are priced. Totals are null if any night is unavailable.",
         "operationId": "get_availability_v1_products__product_id__availability_get",
         "parameters": [
           {
@@ -164,6 +164,145 @@
               "title": "Departure Date"
             },
             "description": "Day of departure (exclusive), YYYY-MM-DD."
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 30,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Adults"
+            }
+          },
+          {
+            "name": "child_ages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "default": [],
+              "title": "Child Ages"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Availability"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown product ID, hotel ID or call type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/products/{product_id}/quote": {
+      "get": {
+        "tags": [
+          "v1"
+        ],
+        "summary": "calculate_price",
+        "description": "One room, checkout excluded. Only calendar entries are priced. Totals are null if any night is unavailable.",
+        "operationId": "calculate_price",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "arrival_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First night, YYYY-MM-DD.",
+              "title": "Arrival Date"
+            },
+            "description": "First night, YYYY-MM-DD."
+          },
+          {
+            "name": "departure_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of departure (exclusive), YYYY-MM-DD.",
+              "title": "Departure Date"
+            },
+            "description": "Day of departure (exclusive), YYYY-MM-DD."
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 30,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Adults"
+            }
+          },
+          {
+            "name": "child_ages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "default": [],
+              "title": "Child Ages"
+            }
           }
         ],
         "responses": {
@@ -316,7 +455,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "product_id": {
@@ -345,8 +484,26 @@
             "type": "boolean",
             "title": "All Nights Available"
           },
+          "confirmation_required": {
+            "type": "boolean",
+            "title": "Confirmation Required"
+          },
+          "restrictions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Restrictions"
+          },
           "total_price_one_room": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Total Price One Room"
           },
           "currency": {
@@ -367,7 +524,7 @@
           "card_total": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "number"
               },
               {
                 "type": "null"
@@ -378,13 +535,32 @@
           "wire_total": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "number"
               },
               {
                 "type": "null"
               }
             ],
             "title": "Wire Total"
+          },
+          "wire_discount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wire Discount"
+          },
+          "max_guests": {
+            "type": "integer",
+            "title": "Max Guests"
+          },
+          "cancellation": {
+            "type": "string",
+            "title": "Cancellation"
           },
           "remaining_rooms": {
             "anyOf": [
@@ -396,18 +572,6 @@
               }
             ],
             "title": "Remaining Rooms"
-          },
-          "quoted_occupancy": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Quoted Occupancy"
           },
           "payment": {
             "anyOf": [
@@ -430,8 +594,15 @@
           "departure_date",
           "nights",
           "all_nights_available",
+          "confirmation_required",
+          "restrictions",
           "total_price_one_room",
-          "currency"
+          "currency",
+          "card_total",
+          "wire_total",
+          "wire_discount",
+          "max_guests",
+          "cancellation"
         ],
         "title": "Availability"
       },
@@ -442,7 +613,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "detail": {
@@ -476,7 +647,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "status": {
@@ -511,7 +682,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "hotel_id": {
@@ -576,8 +747,27 @@
             "title": "Weekend"
           },
           "price": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Price"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "basis": {
+            "type": "string",
+            "title": "Basis"
+          },
+          "remaining_rooms": {
+            "type": "integer",
+            "title": "Remaining Rooms"
           },
           "available": {
             "type": "boolean",
@@ -590,6 +780,9 @@
           "weekday",
           "weekend",
           "price",
+          "status",
+          "basis",
+          "remaining_rooms",
           "available"
         ],
         "title": "Night"
@@ -601,7 +794,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "call_type": {
@@ -649,14 +842,14 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "product_id": {
             "type": "string",
             "title": "Product Id",
             "examples": [
-              "KAZ-SUP"
+              "1002"
             ]
           },
           "hotel_id": {
@@ -695,23 +888,6 @@
             "type": "string",
             "title": "Rate Plan Name"
           },
-          "weekday_price_per_night": {
-            "type": "integer",
-            "title": "Weekday Price Per Night",
-            "description": "Price for one room, rate plan discount applied."
-          },
-          "weekend_price_per_night": {
-            "type": "integer",
-            "title": "Weekend Price Per Night",
-            "description": "Price for one room, rate plan discount applied."
-          },
-          "weekend_nights": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Weekend Nights"
-          },
           "currency": {
             "type": "string",
             "title": "Currency"
@@ -736,18 +912,6 @@
             "type": "string",
             "title": "Board"
           },
-          "quoted_occupancy": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Quoted Occupancy"
-          },
           "payment": {
             "anyOf": [
               {
@@ -766,14 +930,6 @@
             },
             "type": "array",
             "title": "Program"
-          },
-          "stay_quotes": {
-            "items": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "type": "array",
-            "title": "Stay Quotes"
           },
           "facilities": {
             "items": {
@@ -803,9 +959,6 @@
           "max_guests",
           "rate_plan",
           "rate_plan_name",
-          "weekday_price_per_night",
-          "weekend_price_per_night",
-          "weekend_nights",
           "currency",
           "breakfast_included",
           "breakfast_addon_per_person_per_night",
@@ -822,7 +975,7 @@
             "title": "Data Version",
             "description": "Version of the seeded data the answer was read from.",
             "examples": [
-              "v3"
+              "v4"
             ]
           },
           "products": {
@@ -848,7 +1001,7 @@
             "title": "Product Id",
             "description": "Use with get_product and get_availability.",
             "examples": [
-              "KAZ-SUP"
+              "1002"
             ]
           },
           "name": {

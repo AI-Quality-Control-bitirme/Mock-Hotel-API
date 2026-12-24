@@ -5,7 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-DATA_VERSION = Field(description="Version of the seeded data the answer was read from.", examples=["v3"])
+DATA_VERSION = Field(description="Version of the seeded data the answer was read from.", examples=["v4"])
 
 
 class Versioned(BaseModel):
@@ -13,7 +13,7 @@ class Versioned(BaseModel):
 
 
 class ProductSummary(BaseModel):
-    product_id: str = Field(examples=["KAZ-SUP"], description="Use with get_product and get_availability.")
+    product_id: str = Field(examples=["1002"], description="Use with get_product and get_availability.")
     name: str = Field(examples=["Kaz Dağları Superior Oda - Yarım Pansiyon"])
     hotel_id: str = Field(examples=["KAZ"])
     hotel_name: str = Field(description="The hotel that owns the room.", examples=["Kaz Dağları"])
@@ -28,7 +28,7 @@ class ProductList(Versioned):
 
 
 class Product(Versioned):
-    product_id: str = Field(examples=["KAZ-SUP"])
+    product_id: str = Field(examples=["1002"])
     hotel_id: str
     hotel_name: str
     region: str
@@ -38,19 +38,14 @@ class Product(Versioned):
     max_guests: int
     rate_plan: str
     rate_plan_name: str
-    weekday_price_per_night: int = Field(description="Price for one room, rate plan discount applied.")
-    weekend_price_per_night: int = Field(description="Price for one room, rate plan discount applied.")
-    weekend_nights: list[str]
     currency: str
     breakfast_included: bool
     breakfast_addon_per_person_per_night: int
     cancellation: str
     modification: str
     board: str
-    quoted_occupancy: dict[str, Any] | None = None
     payment: dict[str, Any] | None = None
     program: list[str] = Field(default_factory=list)
-    stay_quotes: list[dict[str, Any]] = Field(default_factory=list)
     facilities: list[str] = Field(default_factory=list)
     policies: list[str] = Field(default_factory=list)
 
@@ -59,7 +54,10 @@ class Night(BaseModel):
     night_of: date
     weekday: str
     weekend: bool
-    price: int
+    price: float | None
+    status: str
+    basis: str
+    remaining_rooms: int
     available: bool
 
 
@@ -69,13 +67,17 @@ class Availability(Versioned):
     departure_date: date
     nights: list[Night] = Field(description="One entry per night, from arrival (inclusive) to departure (exclusive).")
     all_nights_available: bool
-    total_price_one_room: int
+    confirmation_required: bool
+    restrictions: list[str]
+    total_price_one_room: float | None
     currency: str
     board: str | None = None
-    card_total: int | None = None
-    wire_total: int | None = None
+    card_total: float | None
+    wire_total: float | None
+    wire_discount: float | None
+    max_guests: int
+    cancellation: str
     remaining_rooms: int | None = None
-    quoted_occupancy: dict[str, Any] | None = None
     payment: dict[str, Any] | None = None
 
 

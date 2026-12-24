@@ -13,14 +13,18 @@ def test_committed_openapi_matches_the_implementation():
 
 def test_api_has_only_read_endpoints():
     spec = create_app().openapi()
-
-    methods = {method for operations in spec["paths"].values() for method in operations}
+    v1_paths = {
+        path: operations
+        for path, operations in spec["paths"].items()
+        if path == "/health" or path.startswith("/v1/")
+    }
+    methods = {method for operations in v1_paths.values() for method in operations}
     assert methods == {"get"}
 
 
 def test_write_requests_are_rejected(client):
-    assert client.post("/v1/products/IST-NYE", json={}).status_code == 405
-    assert client.delete("/v1/products/IST-NYE").status_code == 405
+    assert client.post("/v1/products/1001", json={}).status_code == 405
+    assert client.delete("/v1/products/1001").status_code == 405
 
 
 @pytest.mark.parametrize(
@@ -28,15 +32,15 @@ def test_write_requests_are_rejected(client):
     [
         "/health",
         "/v1/products",
-        "/v1/products/IST-NYE",
-        "/v1/products/IST-NYE/availability?arrival_date=2026-12-10&departure_date=2026-12-11",
+        "/v1/products/1001",
+        "/v1/products/1001/availability?arrival_date=2026-12-10&departure_date=2026-12-11",
         "/v1/procedures/enquiry",
         "/v1/hotels/IST",
         "/v1/hotels/NOPE",
         "/v1/products/NOPE",
-        "/v1/products/IST-NYE/availability?arrival_date=bad&departure_date=2026-12-11",
+        "/v1/products/1001/availability?arrival_date=bad&departure_date=2026-12-11",
         "/v1/unknown",
     ],
 )
 def test_every_response_contains_the_data_version(client, path):
-    assert json.loads(client.get(path).content)["data_version"] == "v3"
+    assert json.loads(client.get(path).content)["data_version"] == "v4"

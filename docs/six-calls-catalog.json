@@ -1,0 +1,513 @@
+{
+  "data_version": "v4-444356de8249",
+  "pricing_rules": {
+    "weekend_nights": [
+      "Friday",
+      "Saturday"
+    ],
+    "price_is_per_room_per_night": true,
+    "breakfast_addon_per_person_per_night": 0
+  },
+  "agency": {
+    "name": "Mock OTA",
+    "currency": "TRY"
+  },
+  "hotels": {
+    "IST": {
+      "name": "Adempira İstanbul",
+      "region": "İstanbul",
+      "facilities": [
+        "16:00-17:00 ikram çay saati",
+        "Kapalı termal havuz",
+        "Yüzme havuzu",
+        "Açık yüzme havuzu",
+        "Havuzlar karma hizmet verir",
+        "Kadınlara özel hamam ve havuz",
+        "Türk hamamı ücretsiz",
+        "Çocuklara özel yemek ve eğlence programı",
+        "Açık büfe"
+      ],
+      "policies": [
+        "Evlilik cüzdanı şartı yoktur; kadın ve erkek birlikte konaklayabilir.",
+        "Yılbaşı programı üç gecedir."
+      ]
+    },
+    "KAZ": {
+      "name": "Kaz Dağları",
+      "region": "Kaz Dağları",
+      "facilities": [],
+      "policies": []
+    },
+    "ANK": {
+      "name": "Hattuşa Termal",
+      "region": "Ankara",
+      "facilities": [
+        "Termal tesis"
+      ],
+      "policies": []
+    },
+    "H1004": {
+      "name": "Mavi Pansiyon",
+      "region": "Didim",
+      "facilities": [
+        "Havuz kullanımı konaklamaya dahildir.",
+        "Mutfaklı apartlarda mutfak araç gereçleri mevcuttur."
+      ],
+      "policies": [
+        "Marina 4 km, Altınkum 12 km mesafededir.",
+        "13 yaş ve üstü yetişkin kabul edilir."
+      ]
+    },
+    "H1006": {
+      "name": "Umut Termal",
+      "region": "Ege",
+      "facilities": [
+        "Termal havuz"
+      ],
+      "policies": [
+        "1 Ocak girişe kapalıdır. 31 Aralık girişli yılbaşı paketi 2 gecedir.",
+        "Son iki odada ödeme kart veya havale ile alınır."
+      ]
+    }
+  },
+  "products": [
+    {
+      "product_id": "1001",
+      "room_type": "NYE",
+      "rate_plan": "1001-PLAN",
+      "program": [
+        "İlk gece Melak Tibet Orkestrası",
+        "Set menü gala yemeği ve limitsiz yerli içki",
+        "Çocuklara özel yemek ve eğlence",
+        "İkinci gün Mustafa Altuntaş ve Çiğdem Karagün canlı müzik",
+        "Son akşam Necati ve Saykolar konseri"
+      ],
+      "daily_rates": {
+        "2026-12-31": {
+          "price": 19000,
+          "rooms": 5
+        },
+        "2027-01-01": {
+          "price": 18000,
+          "rooms": 5
+        },
+        "2027-01-02": {
+          "price": 18000,
+          "rooms": 5
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1002",
+      "room_type": "SUP",
+      "rate_plan": "1002-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2027-01-01": {
+          "price": 15310,
+          "rooms": 7
+        },
+        "2027-01-02": {
+          "price": 15310,
+          "rooms": 7
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 5,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1003",
+      "room_type": "ANKHB",
+      "rate_plan": "1003-PLAN",
+      "program": [],
+      "daily_rates": {},
+      "payment": {
+        "max_installments": 1,
+        "wire_discount_percent": 0,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1004",
+      "room_type": "R1004",
+      "rate_plan": "1004-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2026-12-24": {
+          "price": 2400,
+          "rooms": 1
+        }
+      },
+      "payment": {
+        "max_installments": 1,
+        "wire_discount_percent": 0,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1005",
+      "room_type": "R1005",
+      "rate_plan": "1005-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2026-12-24": {
+          "price": 2000,
+          "rooms": 1
+        }
+      },
+      "payment": {
+        "max_installments": 1,
+        "wire_discount_percent": 0,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1006",
+      "room_type": "R1006",
+      "rate_plan": "1006-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2026-12-25": {
+          "price": 20000,
+          "rooms": 1
+        },
+        "2026-12-26": {
+          "price": 20000,
+          "rooms": 1
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1007",
+      "room_type": "R1007",
+      "rate_plan": "1007-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2026-12-25": {
+          "price": 27000,
+          "rooms": 1
+        },
+        "2026-12-26": {
+          "price": 27000,
+          "rooms": 1
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1008",
+      "room_type": "R1008",
+      "rate_plan": "1008-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2027-01-02": {
+          "price": 17500,
+          "rooms": 2
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1009",
+      "room_type": "R1009",
+      "rate_plan": "1009-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2027-01-02": {
+          "price": 18000,
+          "rooms": 1
+        },
+        "2026-12-31": {
+          "price": 28000,
+          "rooms": 1
+        },
+        "2027-01-01": {
+          "price": 28000,
+          "rooms": 1
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1010",
+      "room_type": "R1010",
+      "rate_plan": "1010-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2027-01-02": {
+          "price": 19000,
+          "rooms": 2
+        }
+      },
+      "payment": {
+        "max_installments": 6,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    },
+    {
+      "product_id": "1011",
+      "room_type": "R1011",
+      "rate_plan": "1011-PLAN",
+      "program": [],
+      "daily_rates": {
+        "2027-08-10": {
+          "price": 8258,
+          "rooms": 4
+        },
+        "2027-08-11": {
+          "price": 8258,
+          "rooms": 4
+        },
+        "2027-08-12": {
+          "price": 8258,
+          "rooms": 4
+        },
+        "2027-08-13": {
+          "price": 8258,
+          "rooms": 4
+        },
+        "2027-08-14": {
+          "price": 8258,
+          "rooms": 4
+        }
+      },
+      "payment": {
+        "max_installments": 3,
+        "wire_discount_percent": 10,
+        "installments_interest_free": true
+      }
+    }
+  ],
+  "room_types": {
+    "NYE": {
+      "name": "İstanbul Yılbaşı Paketi",
+      "hotel_id": "IST",
+      "view": "termal tesis",
+      "max_guests": 3
+    },
+    "SUP": {
+      "name": "Kaz Dağları Superior Oda",
+      "hotel_id": "KAZ",
+      "view": "Kaz Dağları",
+      "max_guests": 3
+    },
+    "ANKHB": {
+      "name": "Ankara Termal Standart Oda",
+      "hotel_id": "ANK",
+      "view": "termal tesis",
+      "max_guests": 3
+    },
+    "R1004": {
+      "name": "Ek bina 1+1 çatı katı · mutfaklı ve ocaklı",
+      "hotel_id": "H1004",
+      "view": "Çatı katı",
+      "max_guests": 3
+    },
+    "R1005": {
+      "name": "Ekonomik oda · mutfaksız",
+      "hotel_id": "H1004",
+      "view": "Bahçe",
+      "max_guests": 2
+    },
+    "R1006": {
+      "name": "Ana bina balayı odası",
+      "hotel_id": "H1006",
+      "view": "Bahçe",
+      "max_guests": 2
+    },
+    "R1007": {
+      "name": "Ege Evleri jakuzili oda",
+      "hotel_id": "H1006",
+      "view": "Bahçe",
+      "max_guests": 2
+    },
+    "R1008": {
+      "name": "Ana bina aile odası",
+      "hotel_id": "H1006",
+      "view": "Havuz",
+      "max_guests": 4
+    },
+    "R1009": {
+      "name": "Ege Evleri aile odası · bağlantılı iki oda",
+      "hotel_id": "H1006",
+      "view": "Bahçe",
+      "max_guests": 4
+    },
+    "R1010": {
+      "name": "Ana bina Deluxe · tek oda",
+      "hotel_id": "H1006",
+      "view": "Bahçe",
+      "max_guests": 4
+    },
+    "R1011": {
+      "name": "1+1 geniş balkonlu ekonomik apart · mutfaklı",
+      "hotel_id": "H1004",
+      "view": "Balkon",
+      "max_guests": 4
+    }
+  },
+  "rate_plans": {
+    "1001-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "15 Aralık 2026 dahil ücretsiz iptal ve tam iade. Sonrasında iade yapılmaz.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
+    },
+    "1002-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten en az 48 saat önce ücretsiz iptal. Sonrasında ilk gece bedeli kesilir.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
+    },
+    "1003-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten en az 48 saat önce ücretsiz iptal. Sonrasında ilk gece bedeli kesilir.",
+      "modification": "Tarih değişikliği müsaitliğe göre yapılır, fiyat farkı uygulanır."
+    },
+    "1004-PLAN": {
+      "name": "Sadece Oda",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1005-PLAN": {
+      "name": "Sadece Oda",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1006-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1007-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1008-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1009-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1010-PLAN": {
+      "name": "Yarım Pansiyon",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    },
+    "1011-PLAN": {
+      "name": "Sadece Oda",
+      "cancellation": "Girişten 48 saat öncesine kadar ücretsiz iptal.",
+      "modification": "Müsaitliğe göre tarih değişikliği yapılabilir."
+    }
+  },
+  "procedures": {
+    "enquiry": [
+      {
+        "step_id": "greet_with_agency_and_name",
+        "description": "Konuşulan tesisin veya acentenin adını ve kendi adını söyleyerek karşılamak."
+      },
+      {
+        "step_id": "collect_guest_name",
+        "description": "Hitap için misafirin adını sormak."
+      },
+      {
+        "step_id": "collect_stay_and_occupancy",
+        "description": "Giriş-çıkış tarihi, gece sayısı, yetişkin ve çocuk bilgisini almak; çocuk varsa doğum tarihini sormak."
+      },
+      {
+        "step_id": "give_price_and_availability",
+        "description": "Sorulan tarihler için müsaitlik, pansiyon tipi, toplam fiyat, taksit ve havale seçeneklerini vermek."
+      }
+    ],
+    "booking": [
+      {
+        "step_id": "greet_with_agency_and_name",
+        "description": "Konuşulan tesisin veya acentenin adını ve kendi adını söyleyerek karşılamak."
+      },
+      {
+        "step_id": "collect_guest_name_and_phone",
+        "description": "Misafirin adını soyadını ve telefon numarasını almak."
+      },
+      {
+        "step_id": "state_cancellation_policy",
+        "description": "Rezervasyonu onaylamadan önce iptal koşulunu müşteriye açıkça söylemek."
+      },
+      {
+        "step_id": "read_back_summary_and_reference",
+        "description": "Tarih, oda, pansiyon, kişi sayısı ve toplam fiyatı özetlemek."
+      }
+    ],
+    "date_change": [
+      {
+        "step_id": "verify_reservation_number_and_name",
+        "description": "İşlemden önce rezervasyon numarasını ve misafir adını doğrulamak."
+      },
+      {
+        "step_id": "explain_price_difference_or_fee",
+        "description": "Fiyat farkını veya değişiklik koşulunu açıklamak."
+      },
+      {
+        "step_id": "confirm_new_dates_and_reference",
+        "description": "Yeni tarihleri teyit etmek ve referans numarası vermek."
+      }
+    ],
+    "cancellation": [
+      {
+        "step_id": "verify_reservation_number_and_name",
+        "description": "İşlemden önce rezervasyon numarasını ve misafir adını doğrulamak."
+      },
+      {
+        "step_id": "explain_cancellation_fee",
+        "description": "Fiyat planına göre iptal ücretini veya iade durumunu doğru açıklamak."
+      },
+      {
+        "step_id": "confirm_cancellation_and_reference",
+        "description": "İptali teyit etmek ve iptal numarası vermek."
+      }
+    ],
+    "complaint": [
+      {
+        "step_id": "verify_reservation_number_and_name",
+        "description": "Rezervasyon numarasını ve misafir adını doğrulamak."
+      },
+      {
+        "step_id": "acknowledge_and_apologize",
+        "description": "Şikayeti dinlediğini göstermek ve özür dilemek."
+      },
+      {
+        "step_id": "give_next_step_and_timeframe",
+        "description": "Somut bir sonraki adım ve zaman bilgisi vermek."
+      }
+    ]
+  },
+  "schema_version": 4
+}
