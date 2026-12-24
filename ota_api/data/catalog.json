@@ -91,7 +91,7 @@
       "room_type": "NYE",
       "rate_plan": "1001-PLAN",
       "payment": {
-        "wire_discount_percent": 11,
+        "wire_discount_percent": 10,
         "max_installments": 6,
         "installments_interest_free": true
       },
@@ -109,11 +109,11 @@
         },
         "2027-01-01": {
           "rooms": 5,
-          "price": 19000
+          "price": 18000
         },
         "2027-01-02": {
           "rooms": 5,
-          "price": 19000
+          "price": 18000
         }
       }
     },
@@ -130,11 +130,11 @@
       "daily_rates": {
         "2027-01-01": {
           "rooms": 3,
-          "price": 16000
+          "price": 15310
         },
         "2027-01-02": {
           "rooms": 3,
-          "price": 16000
+          "price": 15310
         }
       }
     },
