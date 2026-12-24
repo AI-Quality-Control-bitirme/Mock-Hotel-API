@@ -3,7 +3,7 @@ def test_get_procedure_returns_the_mandatory_steps(client):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data_version"] == "v3"
+    assert body["data_version"] == "v4"
     assert body["call_type"] == "booking"
     assert [step["step_id"] for step in body["required_steps"]] == [
         "greet_with_agency_and_name",
@@ -24,7 +24,7 @@ def test_unknown_call_type_returns_404_with_message(client):
     response = client.get("/v1/procedures/upsell")
 
     assert response.status_code == 404
-    assert response.json() == {"detail": "Unknown call_type: upsell", "data_version": "v3"}
+    assert response.json() == {"detail": "Unknown call_type: upsell", "data_version": "v4"}
 
 
 def test_the_representative_greets_with_the_name_of_the_agency(client):

@@ -18,7 +18,9 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = Field(default=8003, ge=1, le=65535)
     log_level: LogLevel = "info"
+    database_path: Path = Path("data/ota.sqlite3")
     catalog_path: Path = CATALOG_FILE
+    admin_service_url: str = "http://127.0.0.1:8001"
 
     @field_validator("log_level", mode="before")
     @classmethod

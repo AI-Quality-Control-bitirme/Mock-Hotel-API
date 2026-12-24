@@ -37,27 +37,32 @@ def list_products(catalog: Catalog = Depends(get_catalog)) -> dict[str, Any]:
 
 @router.get("/products/{product_id}", response_model=Product, summary="get_product")
 def get_product(product_id: str, catalog: Catalog = Depends(get_catalog)) -> dict[str, Any]:
-    """Hotel, room type and rate plan of a product: prices, breakfast, cancellation and modification terms."""
+    """Hotel, room type and rate plan of a product: use calculate_price for dated quotes. Includes breakfast, cancellation and modification terms."""
     try:
         return _versioned(catalog, catalog.get_product(product_id))
     except NotFoundError as exc:
         raise _not_found(exc) from exc
 
 
+@router.get("/products/{product_id}/quote", response_model=Availability, summary="calculate_price", operation_id="calculate_price")
 @router.get("/products/{product_id}/availability", response_model=Availability, summary="get_availability")
 def get_availability(
     product_id: str,
     arrival_date: date = Query(description="First night, YYYY-MM-DD."),
     departure_date: date = Query(description="Day of departure (exclusive), YYYY-MM-DD."),
+    adults: int | None = Query(None, ge=1, le=30),
+    child_ages: list[int] = Query(default=[]),
     catalog: Catalog = Depends(get_catalog),
 ) -> dict[str, Any]:
-    """Availability and price of each night; Friday and Saturday nights use the weekend price."""
+    """One room, checkout excluded. Only calendar entries are priced. Totals are null if any night is unavailable."""
+    if child_ages and (not adults or len(child_ages) > 29 or any(a < 0 or a > 17 for a in child_ages)):
+        raise HTTPException(422, "Yetişkin sayısı ve 0–17 arası çocuk yaşlarını girin.")
     if departure_date <= arrival_date:
         raise HTTPException(status_code=422, detail="departure_date must be after arrival_date")
     if (departure_date - arrival_date).days > MAX_NIGHTS:
         raise HTTPException(status_code=422, detail=f"the stay may be at most {MAX_NIGHTS} nights")
     try:
-        return _versioned(catalog, catalog.get_availability(product_id, arrival_date, departure_date))
+        return _versioned(catalog, catalog.get_availability(product_id, arrival_date, departure_date, adults, child_ages))
     except NotFoundError as exc:
         raise _not_found(exc) from exc
 
