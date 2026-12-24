@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from ota_api.catalog import Catalog, NotFoundError, load_catalog
-from ota_api.migrate import LEGACY
+from ota_api.migrate import LEGACY, fix_seed_prices
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS settings (
@@ -136,6 +136,10 @@ class Database:
                     db.execute("DROP TABLE rates_v3")
                     db.execute("DROP TABLE products_v3")
                     db.execute("PRAGMA user_version=4")
+                if db.execute("PRAGMA user_version").fetchone()[0] == 4:
+                    if fix_seed_prices(db):
+                        db.execute("UPDATE settings SET version='v4-seed-prices'")
+                    db.execute("PRAGMA user_version=5")
                 return
             catalog = load_catalog(seed)
             data = catalog._data
@@ -145,7 +149,7 @@ class Database:
                 _save_product(db, catalog, p["product_id"])
             db.executemany("INSERT INTO procedures VALUES(?,?)",
                            [(k, json.dumps(v)) for k, v in data["procedures"].items()])
-            db.execute("PRAGMA user_version=4")
+            db.execute("PRAGMA user_version=5")
 
     @contextmanager
     def connection(self):

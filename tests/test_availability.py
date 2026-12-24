@@ -32,15 +32,15 @@ def test_new_year_package_and_kaz_stay_use_daily_rates(client):
     kaz = availability(client, "1002", "2027-01-01", "2027-01-03").json()
 
     assert istanbul["all_nights_available"] is True
-    assert istanbul["total_price_one_room"] == 57000
-    assert istanbul["card_total"] == 57000
-    assert istanbul["wire_total"] == 50730
+    assert istanbul["total_price_one_room"] == 55000
+    assert istanbul["card_total"] == 55000
+    assert istanbul["wire_total"] == 49500
     assert istanbul["remaining_rooms"] == 5
     assert istanbul["max_guests"] == 3
     assert kaz["all_nights_available"] is True
-    assert kaz["total_price_one_room"] == 32000
-    assert kaz["card_total"] == 32000
-    assert kaz["wire_total"] == 28800
+    assert kaz["total_price_one_room"] == 30620
+    assert kaz["card_total"] == 30620
+    assert kaz["wire_total"] == 27558
     assert kaz["remaining_rooms"] == 3
 
 

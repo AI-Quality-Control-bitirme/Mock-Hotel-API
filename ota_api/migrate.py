@@ -6,6 +6,36 @@ from datetime import date, timedelta
 LEGACY = {"IST-NYE": "1001", "KAZ-SUP": "1002", "ANK-HB": "1003"}
 
 
+# The first console release seeded other prices than the demo calls quote. Each entry holds the wire
+# discount and the nightly prices: what that release wrote, then the correct values.
+SEED_PRICE_FIXES = {
+    "1001": (
+        (11, {"2026-12-31": 19000, "2027-01-01": 19000, "2027-01-02": 19000}),
+        (10, {"2026-12-31": 19000, "2027-01-01": 18000, "2027-01-02": 18000}),
+    ),
+    "1002": (
+        (10, {"2027-01-01": 16000, "2027-01-02": 16000}),
+        (10, {"2027-01-01": 15310, "2027-01-02": 15310}),
+    ),
+}
+
+
+def fix_seed_prices(db):
+    """Correct the seeded prices. A product that someone edited in the console stays as it is."""
+    fixed = False
+    for product_id, (old, (discount, prices)) in SEED_PRICE_FIXES.items():
+        row = db.execute("SELECT wire_discount_percent FROM products WHERE id=?", (product_id,)).fetchone()
+        stored = dict(tuple(r) for r in db.execute(
+            "SELECT night,price FROM daily_rates WHERE product_id=?", (product_id,)))
+        if row is None or (row[0], stored) != old:
+            continue
+        db.execute("UPDATE products SET wire_discount_percent=? WHERE id=?", (discount, product_id))
+        db.executemany("UPDATE daily_rates SET price=? WHERE product_id=? AND night=?",
+                       [(price, product_id, night) for night, price in prices.items()])
+        fixed = True
+    return fixed
+
+
 def upgrade(data):
     if data.get("schema_version") == 4:
         for p in data["products"]:
